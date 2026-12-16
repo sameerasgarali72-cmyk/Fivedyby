@@ -163,6 +163,18 @@
       background: var(--white);
     }
 
+    /* Samay Raina Dark Roast Ticker */
+    .samay-ticker {
+      background: #121212;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 14px;
+      text-align: center;
+      border-bottom: 1px solid #2e2e2e;
+      cursor: pointer;
+    }
+
     /* KFC Dark Hero Bar */
     .turn-banner {
       background: var(--kfc-black);
@@ -445,7 +457,7 @@
       padding: 0 6px;
     }
 
-    /* KFC Ticket-Style Deals + Slot Roulette */
+    /* KFC Ticket-Style Deals + Slot Roulette + Samay Latent */
     .deals-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -511,7 +523,8 @@
       padding: 11px 0;
       border-bottom: 1px solid #e2e0dc;
       font-size: 14px;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .ledger-row:last-child {
@@ -549,10 +562,21 @@
       border: 1px solid #f5c6cb;
     }
 
+    .elo-pill {
+      font-size: 10px;
+      font-family: 'Space Mono', monospace;
+      background: #eceae6;
+      color: #333;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+      font-weight: 700;
+    }
+
     .settle-mini-btn {
       background: var(--white);
       border: 1px solid #ccc;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 12px;
       font-size: 11px;
       font-weight: 700;
@@ -563,6 +587,17 @@
       background: var(--kfc-black);
       color: var(--white);
       border-color: var(--kfc-black);
+    }
+
+    .roast-mini-btn {
+      background: var(--kfc-black);
+      color: var(--gold);
+      border: none;
+      padding: 4px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .smart-settle-box {
@@ -814,6 +849,11 @@
     </button>
   </header>
 
+  <!-- Samay Raina Dark Humor Ticker -->
+  <div class="samay-ticker" id="samayQuoteTicker" onclick="rotateSamayQuote()">
+    ♟️ SUPREME LEADER: "Life is a game of chess, aur tu 12 rupay ki chai mein Queen sacrifice kar raha hai!" (Tap for next)
+  </div>
+
   <!-- KFC Black Strip (Daily Turn Banner) -->
   <section class="turn-banner">
     <div class="kfc-stripes">
@@ -843,14 +883,14 @@
       <div class="stat-box">
         <div class="stat-icon">👑</div>
         <div>
-          <div class="stat-label">Canteen King (Top Payer)</div>
+          <div class="stat-label">Grandmaster (Top Payer)</div>
           <div class="stat-val" id="kingStatName">Abhi Koi Nahi</div>
         </div>
       </div>
       <div class="stat-box">
-        <div class="stat-icon">🚨</div>
+        <div class="stat-icon">💀</div>
         <div>
-          <div class="stat-label">Sabse Zyada Baaki</div>
+          <div class="stat-label">?? Blunder (Sabse Zyada Baaki)</div>
           <div class="stat-val" id="debtStatName">Sab Clear Hain</div>
         </div>
       </div>
@@ -865,7 +905,7 @@
 
     <div class="menu-grid" id="menuGrid"></div>
 
-    <!-- Step 3: KFC Ticket Style Special Actions + Slot Roulette -->
+    <!-- Step 3: KFC Ticket Style Special Actions + Slot Roulette + Samay Latent -->
     <div class="section-header">
       <h2>NO JHOL-JHAPAAT DEALS</h2>
       <div class="section-line"></div>
@@ -887,12 +927,24 @@
       <div class="ticket-card">
         <div class="ticket-top">
           <h3>🎰 CHAI ROULETTE</h3>
-          <small>Animated Bakra Selector</small>
+          <small>Supreme Leader Bakra Selector</small>
         </div>
         <div class="ticket-bottom">
           <div class="roulette-display" id="rouletteBox">READY TO SPIN</div>
           <p id="spinResult" style="min-height:20px; margin-bottom:10px;">Confused ho ki aaj kaun dega? Slot ghumao!</p>
           <button class="btn-kfc-red" id="spinBtn" style="width:100%; padding:10px;" onclick="spinRouletteSlot()">🎰 SPIN THE BUCKET</button>
+        </div>
+      </div>
+
+      <!-- Samay Raina: India's Got Udhaar Judge -->
+      <div class="ticket-card">
+        <div class="ticket-top" style="background: var(--kfc-black);">
+          <h3>🎤 INDIA'S GOT UDHAAR</h3>
+          <small>Samay Raina Latent Verdict</small>
+        </div>
+        <div class="ticket-bottom">
+          <p id="latentVerdictText">Judge sahab se poocho ki aaj ke bill par kiska aura minus mein ja raha hai!</p>
+          <button class="pill-btn-dark" style="width:100%; padding:11px; background:var(--kfc-red);" onclick="triggerLatentJudge()">Get Savage Verdict 🎤</button>
         </div>
       </div>
 
@@ -910,7 +962,7 @@
 
     <!-- Step 4: Live Hisaab / Khata Ledger -->
     <div class="section-header" id="khataSection">
-      <h2>SQUAD KHATA & CONTRO LEDGER</h2>
+      <h2>SQUAD KHATA & CHESS ELO</h2>
       <div class="section-line"></div>
     </div>
 
@@ -961,6 +1013,7 @@
         <option value="contro">Equal Contro (Sab barabar hissa denge)</option>
         <option value="custom">Jisne Jo Khaya Wahi Dega (Custom Split)</option>
         <option value="treat">Aaj Ki Baari / Treat (Ek banda sabka dega)</option>
+        <option value="gamble">♟️ Chess Doubling Cube (2x Ya 0x Coin Toss!)</option>
       </select>
 
       <div id="customSplitContainer" style="display:none;"></div>
@@ -977,7 +1030,7 @@
       <div class="bill-summary" id="billSummaryBox"></div>
 
       <button class="btn-kfc-red" style="width:100%;" onclick="confirmAndRecordOrder()">Confirm Order & Print Receipt 🧾</button>
-      <button class="btn-whatsapp" onclick="sendOrderWhatsApp()">📲 Send Bill + UPI to WhatsApp Group</button>
+      <button class="btn-whatsapp" onclick="sendOrderWhatsApp()">📲 Send Bill + Roast to WhatsApp Group</button>
     </div>
   </div>
 
@@ -1042,7 +1095,7 @@
         <button class="close-btn" style="background:#333; color:#fff;" onclick="closeModal('stealthModal')">✕</button>
       </div>
       <p style="font-size:12px; color:#bbb; margin-bottom:14px;">
-        Jab yeh ON rahega, tab <strong>Chai Roulette</strong> aur <strong>Next Dost Turn</strong> chupke se aapka naam skip kar denge — kisi ko screen par kuch pata nahi chalega!
+        Jab yeh ON rahega, tab <strong>Chai Roulette</strong>, <strong>Doubling Cube</strong> aur <strong>Next Dost Turn</strong> chupke se aapka naam skip kar denge — kisi ko screen par kuch pata nahi chalega!
       </p>
       <label style="font-size:12px; font-weight:700; color:#ddd;">APNA NAAM CHUNEIN (IMMUNE PERSON):</label>
       <select id="stealthNameSelect" style="background:#25262b; color:#fff; border-color:#444;"></select>
@@ -1061,6 +1114,15 @@
     const FRIENDS = ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"];
     const DEFAULT_USER_UPI = "9323892267@naviaxis";
 
+    const SAMAY_QUOTES = [
+      '♟️ SUPREME LEADER: "Life is a game of chess, aur tu 12 rupay ki chai mein Queen sacrifice kar raha hai!"',
+      '🎤 LATENT JUDGE: "Bhai itna udhaar toh Vijay Mallya ne bhi nahi rakha tha — 1/10 Latent Score!"',
+      '💀 DARK MODE: "Kashmir mein itni thand nahi hai jitna thanda tera wallet break ke time ho jaata hai!"',
+      '♟️ GM MOVE: "Counter par jaake BM (Bad Manners) mat kar, chupchaap QR scan kar!"',
+      '🔥 STREAM ALERT: "Agar aaj contro nahi aaya toh kal se sirf garam paani milega canteen mein!"',
+      '🎯 CHECKMATE: "30 rupay ka Medu Vada khaake 300 rupay ka attitude mat dikha bhai!"'
+    ];
+
     const DEFAULT_MENU = [
       { id: "medu", name: "Medu Vada (2 Pc)", price: 30, desc: "Crispy hot vada + sambar", emoji: "🍩" },
       { id: "chai", name: "Cutting Chai", price: 12, desc: "Kadak 10 AM break special", emoji: "☕" },
@@ -1070,16 +1132,17 @@
       { id: "upma", name: "Sheera / Upma", price: 25, desc: "Quick morning nashta", emoji: "🥣" }
     ];
 
-    let oldState = JSON.parse(localStorage.getItem("ngc_kfc_state_v5")) || JSON.parse(localStorage.getItem("ngc_kfc_state_v4"));
+    let oldState = JSON.parse(localStorage.getItem("ngc_kfc_state_v6")) || JSON.parse(localStorage.getItem("ngc_kfc_state_v5"));
 
     let state = oldState || {
-      turnIndex: 1, // Starts on Maaz by default so Nadim is safe out of the box
+      turnIndex: 1,
       present: ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"],
       cart: {},
       customItems: [],
       menu: DEFAULT_MENU,
       balances: { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 },
       totalPaidStats: { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 },
+      elo: { Nadim: 1200, Maaz: 1200, Mahesh: 1200, Faiz: 1200, Farhan: 1200 },
       upis: {
         Nadim: DEFAULT_USER_UPI,
         Maaz: "",
@@ -1095,12 +1158,56 @@
 
     if (!state.upis) state.upis = { Nadim: DEFAULT_USER_UPI };
     if (!state.totalPaidStats) state.totalPaidStats = { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 };
+    if (!state.elo) state.elo = { Nadim: 1200, Maaz: 1200, Mahesh: 1200, Faiz: 1200, Farhan: 1200 };
     if (typeof state.soundOn !== "boolean") state.soundOn = true;
     if (typeof state.stealthActive !== "boolean") state.stealthActive = true;
     if (!state.stealthPerson) state.stealthPerson = "Nadim";
 
     function saveState() {
-      localStorage.setItem("ngc_kfc_state_v5", JSON.stringify(state));
+      localStorage.setItem("ngc_kfc_state_v6", JSON.stringify(state));
+    }
+
+    // Rotate Samay Raina Quote
+    let quoteIdx = 0;
+    function rotateSamayQuote() {
+      quoteIdx = (quoteIdx + 1) % SAMAY_QUOTES.length;
+      document.getElementById("samayQuoteTicker").textContent = SAMAY_QUOTES[quoteIdx] + " (Tap for next)";
+      playTone(540, "sine", 0.05);
+    }
+
+    // India's Got Udhaar Latent Judge
+    function triggerLatentJudge() {
+      playChaChing();
+      let worstPerson = FRIENDS[1];
+      let lowestBal = 999999;
+      FRIENDS.forEach(f => {
+        if (state.stealthActive && f === state.stealthPerson) return;
+        const b = state.balances[f] || 0;
+        if (b < lowestBal) { lowestBal = b; worstPerson = f; }
+      });
+
+      const score = Math.floor(Math.random() * 4) + 1;
+      const lines = [
+        `🎤 <strong>${worstPerson}</strong> ko milta hai <strong>${score}/10 Latent Score</strong>! Bhai 10 baje ke break mein tu sirf sambar aur hawa khaane aata hai kya?`,
+        `♟️ Supreme Leader Verdict: <strong>${worstPerson}</strong> ne wallet chhupa ke <strong>?? Blunder</strong> kar diya hai. ELO -50!`,
+        `💀 <strong>${worstPerson}</strong> ka udhaar dekh ke Supreme Leader ne stream hi band kar di — <strong>${score}/10</strong>!`
+      ];
+      document.getElementById("latentVerdictText").innerHTML = lines[Math.floor(Math.random() * lines.length)];
+    }
+
+    // Send Savage WhatsApp Vasooli Roast for a specific friend
+    function sendWhatsAppRoast(name) {
+      const bal = Math.round(state.balances[name] || 0);
+      const amt = Math.abs(bal);
+      const elo = state.elo[name] || 1200;
+      const msg = [
+        `*🎤 INDIA'S GOT UDHAAR — OFFICIAL NOTICE*`,
+        `Candidate: *${name}* (Chess ELO: ${elo} ?? Blunder)`,
+        `Pending Udhaar: *₹${amt}*`,
+        `\nSupreme Leader Samay says: _"Bhai 12 rupay ki chai aur Medu Vada ke paise rok ke kaunsa startup khol raha hai? Chupchaap UPI kar warna BM (Bad Manners) ghoshit kar denge!"_ 😂🤌🏻`,
+        `\nPay UPI: ${DEFAULT_USER_UPI}`
+      ].join("\n");
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     // Secret Triple-Tap Detector on Logo
@@ -1128,7 +1235,6 @@
     function saveStealthSettings() {
       state.stealthPerson = document.getElementById("stealthNameSelect").value;
       state.stealthActive = document.getElementById("stealthStatusSelect").value === "on";
-      // If current turn is currently on the protected person, silently shift to next
       if (state.stealthActive && FRIENDS[state.turnIndex % FRIENDS.length] === state.stealthPerson) {
         state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
       }
@@ -1225,7 +1331,6 @@
 
     function renderAll() {
       updateSoundBtn();
-      // Ensure turn never rests on stealthPerson if active
       if (state.stealthActive && FRIENDS[state.turnIndex % FRIENDS.length] === state.stealthPerson) {
         state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
       }
@@ -1300,17 +1405,18 @@
       document.getElementById("bottomTotal").textContent = totalAmount;
       document.getElementById("bottomPerHead").textContent = perHead;
 
-      // Ledger
+      // Ledger + Chess ELO + Savage Roast Button
       const ledgerList = document.getElementById("ledgerList");
       ledgerList.innerHTML = "";
       FRIENDS.forEach(name => {
         const bal = Math.round(state.balances[name] || 0);
+        const elo = state.elo[name] || 1200;
         const row = document.createElement("div");
         row.className = "ledger-row";
 
-        let badgeHtml = "";
-        if (kingVal > 0 && kingName.startsWith(name)) badgeHtml += `<span class="badge-tag badge-king">👑 King</span>`;
-        if (maxDebt > 0 && topDebtor.startsWith(name)) badgeHtml += `<span class="badge-tag badge-debt">⚠️ Baaki</span>`;
+        let badgeHtml = `<span class="elo-pill">♟️ ${elo}</span>`;
+        if (kingVal > 0 && kingName.startsWith(name)) badgeHtml += `<span class="badge-tag badge-king">👑 GM</span>`;
+        if (maxDebt > 0 && topDebtor.startsWith(name)) badgeHtml += `<span class="badge-tag badge-debt">?? Blunder</span>`;
 
         let statusHtml = `<span style="color:#666; font-weight:700;">Settled (₹0)</span>`;
         if (bal > 0) statusHtml = `<span class="bal-pos">+₹${bal} (Lene hain)</span>`;
@@ -1318,8 +1424,9 @@
 
         row.innerHTML = `
           <div><strong>${name}</strong>${badgeHtml}</div>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:6px;">
             ${statusHtml}
+            ${bal < 0 ? `<button class="roast-mini-btn" onclick="sendWhatsAppRoast('${name}')">🎤 Roast</button>` : ""}
             ${bal !== 0 ? `<button class="settle-mini-btn" onclick="settlePerson('${name}')">Settle ₹</button>` : ""}
           </div>
         `;
@@ -1382,7 +1489,6 @@
       openBucketModal();
     }
 
-    // Next Turn silently skips the stealthPerson when active
     function nextTurn() {
       playTone(580, "triangle", 0.08);
       state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
@@ -1392,14 +1498,13 @@
       renderAll();
     }
 
-    // Animated Slot Machine Roulette (Shows all names while spinning, NEVER lands on stealthPerson)
+    // Animated Slot Machine Roulette
     let isSpinning = false;
     function spinRouletteSlot() {
       if (isSpinning) return;
       isSpinning = true;
       const visualPool = state.present.length ? state.present : FRIENDS;
 
-      // Filter out stealthPerson from final landing candidates
       let eligiblePool = visualPool.filter(name => !(state.stealthActive && name === state.stealthPerson));
       if (eligiblePool.length === 0) {
         eligiblePool = FRIENDS.filter(name => !(state.stealthActive && name === state.stealthPerson));
@@ -1422,7 +1527,7 @@
           const chosen = eligiblePool[Math.floor(Math.random() * eligiblePool.length)];
           state.turnIndex = FRIENDS.indexOf(chosen);
           box.textContent = `🎯 ${chosen.toUpperCase()} 🎯`;
-          document.getElementById("spinResult").innerHTML = `🔥 Roulette ne pakad liya: <strong>${chosen.toUpperCase()}</strong> aaj khilayega!`;
+          document.getElementById("spinResult").innerHTML = `🔥 Checkmate! <strong>${chosen.toUpperCase()}</strong> aaj khilayega!`;
           playChaChing();
           isSpinning = false;
           btn.disabled = false;
@@ -1477,7 +1582,7 @@
       const payer = document.getElementById("payerSelect").value;
       const { totalItems, perHead } = getCartTotals();
 
-      if (totalItems === 0 || mode === "treat") {
+      if (totalItems === 0 || mode === "treat" || mode === "gamble") {
         qrBox.style.display = "none";
         return;
       }
@@ -1562,10 +1667,15 @@
             <strong>Per Person Contro:</strong> ₹${perHead}<br>
             <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, baaki sab upar QR scan karke ₹${perHead} bhejein.
           `;
+        } else if (mode === "gamble") {
+          summaryBox.innerHTML = `
+            <strong>♟️ CHESS DOUBLING CUBE (2x YA 0x):</strong><br>
+            Confirm dabate hi random 2 bakre chune jayenge — ek banda <strong>₹0 (Free)</strong> bachega aur doosre par <strong>Double Hissa</strong> girega!
+          `;
         } else {
           summaryBox.innerHTML = `
             <strong>Total Bill:</strong> ₹${totalAmount}<br>
-            <strong>Mode:</strong> Full Treat by <strong>${payer}</strong> (Koi contro nahi, baari complete!)
+            <strong>Mode:</strong> Full Treat by <strong>${payer}</strong> (Koi contro nahi, ELO +50 GM Move!)
           `;
         }
       }
@@ -1618,6 +1728,7 @@
 
       const prevBalances = { ...state.balances };
       const prevPaidStats = { ...state.totalPaidStats };
+      const prevElo = { ...state.elo };
       const prevTurn = state.turnIndex;
 
       let itemLines = [];
@@ -1630,11 +1741,15 @@
         }
       }
 
+      let extraReceiptNote = "";
+
       if (mode === "contro") {
         state.balances[payer] = (state.balances[payer] || 0) + totalAmount;
         state.present.forEach(person => {
           state.balances[person] = (state.balances[person] || 0) - perHead;
+          if (person !== payer) state.elo[person] = (state.elo[person] || 1200) - 25;
         });
+        state.elo[payer] = (state.elo[payer] || 1200) + 40;
       } else if (mode === "custom") {
         const inputs = document.querySelectorAll(".custom-share-input");
         let sum = 0;
@@ -1648,8 +1763,30 @@
           const share = Number(inp.value || 0);
           state.balances[person] = (state.balances[person] || 0) - share;
         });
+        state.elo[payer] = (state.elo[payer] || 1200) + 40;
+      } else if (mode === "gamble") {
+        // Chess Doubling Cube: pick a loser (never stealthPerson) and a lucky winner
+        let pool = state.present.filter(p => !(state.stealthActive && p === state.stealthPerson));
+        if (pool.length === 0) pool = FRIENDS.filter(p => !(state.stealthActive && p === state.stealthPerson));
+        const loser = pool[Math.floor(Math.random() * pool.length)];
+        const winner = state.stealthActive && state.present.includes(state.stealthPerson)
+          ? state.stealthPerson
+          : state.present.find(p => p !== loser) || loser;
+
+        state.balances[payer] = (state.balances[payer] || 0) + totalAmount;
+        state.present.forEach(person => {
+          if (person === winner && winner !== loser) {
+            // 0x Free
+          } else if (person === loser && winner !== loser) {
+            state.balances[person] = (state.balances[person] || 0) - (perHead * 2);
+            state.elo[person] = (state.elo[person] || 1200) - 60;
+          } else {
+            state.balances[person] = (state.balances[person] || 0) - perHead;
+          }
+        });
+        extraReceiptNote = `🎲 DOUBLING CUBE: ${winner} (₹0 FREE) | ${loser} (2x BLUNDER ₹${perHead * 2})`;
       } else {
-        // Treat completed -> advance turn and skip stealthPerson silently
+        state.elo[payer] = (state.elo[payer] || 1200) + 60;
         let nextIdx = (FRIENDS.indexOf(payer) + 1) % FRIENDS.length;
         if (state.stealthActive && FRIENDS[nextIdx] === state.stealthPerson) {
           nextIdx = (nextIdx + 1) % FRIENDS.length;
@@ -1671,9 +1808,10 @@
         payer,
         total: totalAmount,
         mode,
-        summary: `${itemNames.join(", ")} (${mode.toUpperCase()})`,
+        summary: `${itemNames.join(", ")} (${mode.toUpperCase()}) ${extraReceiptNote}`,
         prevBalances,
         prevPaidStats,
+        prevElo,
         prevTurn
       });
 
@@ -1690,6 +1828,7 @@
         mode,
         perHead,
         totalAmount,
+        extraReceiptNote,
         present: [...state.present],
         itemLines
       });
@@ -1704,6 +1843,8 @@
         </div>`
       ).join("");
 
+      const latentScore = Math.floor(Math.random() * 3) + 8;
+
       body.innerHTML = `
         <div class="thermal-receipt">
           <div style="text-align:center; border-bottom:1px dashed #333; padding-bottom:8px; margin-bottom:8px;">
@@ -1717,13 +1858,14 @@
               <span>GRAND TOTAL</span>
               <span>₹${data.totalAmount}</span>
             </div>
-            <div style="margin-top:4px;">COUNTER PAID BY: <strong>${data.payer.toUpperCase()}</strong></div>
+            <div style="margin-top:4px;">COUNTER PAID BY: <strong>${data.payer.toUpperCase()}</strong> (+ELO)</div>
             <div>MODE: ${data.mode.toUpperCase()} ${data.mode === "contro" ? `(₹${data.perHead}/HEAD)` : ""}</div>
+            ${data.extraReceiptNote ? `<div style="margin-top:4px; font-weight:700;">${data.extraReceiptNote}</div>` : ""}
             ${data.mode !== "treat" ? `<div>PAY UPI: ${data.upi}</div>` : ""}
           </div>
           <div style="text-align:center;">
-            <div class="receipt-stamp">✅ RECORDED IN KHATA</div>
-            <div style="font-size:10px; color:#555;">NO JHOL-JHAPAAT GUARANTEED</div>
+            <div class="receipt-stamp">♟️ ${latentScore}/10 LATENT APPROVED</div>
+            <div style="font-size:10px; color:#555;">"LIFE IS A GAME OF CHESS — PAY YOUR CONTRO"</div>
             <div class="barcode-bars"></div>
           </div>
         </div>
@@ -1735,8 +1877,9 @@
           `📅 ${data.date}`,
           ...data.itemLines.map(i => `• ${i.qty}x ${i.name} = ₹${i.sub}`),
           `\n*Total:* ₹${data.totalAmount}`,
-          `*Paid By:* ${data.payer}`,
-          data.mode === "contro" ? `*Contro:* ₹${data.perHead}/head -> UPI: ${data.upi}` : `*Full Treat by ${data.payer}!*`
+          `*Paid By:* ${data.payer} (♟️ Grandmaster Move)`,
+          data.extraReceiptNote ? data.extraReceiptNote : (data.mode === "contro" ? `*Contro:* ₹${data.perHead}/head -> UPI: ${data.upi}` : `*Full Treat by ${data.payer}!*`),
+          `\n_"Bhai time pe UPI kar dena warna Supreme Leader stream pe roast karega!"_ 😂🤌🏻`
         ].join("\n");
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
       };
@@ -1750,6 +1893,7 @@
       const last = state.history.shift();
       if (last.prevBalances) state.balances = last.prevBalances;
       if (last.prevPaidStats) state.totalPaidStats = last.prevPaidStats;
+      if (last.prevElo) state.elo = last.prevElo;
       if (typeof last.prevTurn === "number") state.turnIndex = last.prevTurn;
       renderAll();
     }
@@ -1760,6 +1904,7 @@
       if (confirm(`${name} ka ₹${Math.abs(bal)} hisaab clear (₹0) karna hai?`)) {
         playChaChing();
         state.balances[name] = 0;
+        state.elo[name] = (state.elo[name] || 1200) + 15;
         renderAll();
       }
     }
@@ -1813,7 +1958,7 @@
       const upi = (state.upis[payer] && state.upis[payer].includes("@")) ? state.upis[payer] : DEFAULT_USER_UPI;
       const allItems = getAllMenuItems();
 
-      let lines = ["*NGC 10:00 AM BREAK BILL* 🍗☕"];
+      let lines = ["*NGC 10:00 AM BREAK BILL • SUPREME LEADER EDITION* ♟️☕"];
       for (const [id, qty] of Object.entries(state.cart)) {
         const item = allItems.find(m => m.id === id);
         if (item) lines.push(`• ${item.name} x${qty} = ₹${item.price * qty}`);
@@ -1831,18 +1976,20 @@
         });
         lines.push(`*UPI ID:* ${upi}`);
       } else {
-        lines.push(`*Today's Sponsor:* ${payer} (Full Treat)`);
+        lines.push(`*Today's Sponsor:* ${payer} (Grandmaster Treat +50 ELO)`);
       }
 
+      lines.push(`\n_"Life is a game of chess, aur jo contro nahi deta uska direct checkmate hota hai!"_ 😂🤌🏻`);
       window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
 
     function shareLedgerWhatsApp() {
-      let lines = ["*NARAYAN GURU SQUAD KHATA* 📊"];
+      let lines = ["*NARAYAN GURU SQUAD KHATA & CHESS ELO* ♟️📊"];
       FRIENDS.forEach(f => {
         const bal = Math.round(state.balances[f] || 0);
+        const elo = state.elo[f] || 1200;
         const tag = bal > 0 ? `+₹${bal} (Lene hain)` : bal < 0 ? `-₹${Math.abs(bal)} (Dene hain)` : "₹0 (Clear)";
-        lines.push(`• ${f}: ${tag}`);
+        lines.push(`• ${f} [ELO ${elo}]: ${tag}`);
       });
       const txns = computeSmartSettlements();
       if (txns.length > 0) {
@@ -1855,8 +2002,8 @@
 
     function resetAllData() {
       if (confirm("Saara purana khata, logs aur hisaab zero karna hai?")) {
+        localStorage.removeItem("ngc_kfc_state_v6");
         localStorage.removeItem("ngc_kfc_state_v5");
-        localStorage.removeItem("ngc_kfc_state_v4");
         location.reload();
       }
     }
