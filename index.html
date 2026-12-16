@@ -28,7 +28,7 @@
     body {
       background-color: var(--white);
       color: var(--kfc-black);
-      padding-bottom: 90px;
+      padding-bottom: 95px;
     }
 
     h1, h2, h3, .oswald {
@@ -37,7 +37,7 @@
       letter-spacing: 0.5px;
     }
 
-    /* Top Location Bar (Exact KFC Style) */
+    /* Top Location Bar */
     .top-bar {
       background: var(--white);
       border-bottom: 1px solid var(--kfc-border);
@@ -66,6 +66,17 @@
       color: var(--white);
       border: none;
       padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn-outline {
+      background: var(--white);
+      color: var(--kfc-black);
+      border: 1.5px solid var(--kfc-black);
+      padding: 6px 12px;
       border-radius: 20px;
       font-size: 11px;
       font-weight: 700;
@@ -126,7 +137,7 @@
       background: var(--white);
     }
 
-    /* KFC Dark Hero Bar (Turn Tracker) */
+    /* KFC Dark Hero Bar */
     .turn-banner {
       background: var(--kfc-black);
       color: var(--white);
@@ -207,7 +218,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin: 24px 0 16px;
+      margin: 26px 0 16px;
     }
 
     .section-header h2 {
@@ -227,6 +238,7 @@
       padding: 14px;
       border-radius: 8px;
       margin-bottom: 10px;
+      border: 1px solid #eceae6;
     }
 
     .squad-title {
@@ -264,7 +276,7 @@
       border-color: var(--kfc-black);
     }
 
-    /* Menu Grid (Exact KFC 2-Column Card Style) */
+    /* Menu Grid */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -372,7 +384,7 @@
       padding: 0 6px;
     }
 
-    /* KFC Ticket-Style Deals / Tie-Breaker Section */
+    /* KFC Ticket-Style Deals */
     .deals-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -423,9 +435,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid #e2e0dc;
       font-size: 14px;
+      gap: 8px;
     }
 
     .ledger-row:last-child {
@@ -440,6 +453,39 @@
     .bal-neg {
       color: var(--kfc-red);
       font-weight: 800;
+    }
+
+    .settle-mini-btn {
+      background: var(--white);
+      border: 1px solid #ccc;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .settle-mini-btn:hover {
+      background: var(--kfc-black);
+      color: var(--white);
+      border-color: var(--kfc-black);
+    }
+
+    /* Order History Logs */
+    .history-item {
+      background: var(--white);
+      border: 1px solid var(--kfc-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
     /* Bottom Floating Checkout Bar */
@@ -479,7 +525,7 @@
       max-width: 540px;
       border-radius: 18px 18px 0 0;
       padding: 20px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
     }
 
@@ -509,7 +555,7 @@
       border-radius: 8px;
       font-size: 14px;
       margin-top: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 600;
     }
 
@@ -533,6 +579,30 @@
       font-size: 14px;
       cursor: pointer;
       margin-top: 8px;
+    }
+
+    .custom-split-grid {
+      background: #fff8f8;
+      border: 1px solid #ffd5dc;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .custom-split-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .custom-split-row input {
+      width: 100px;
+      margin: 0;
+      padding: 6px 8px;
+      text-align: right;
     }
   </style>
 </head>
@@ -583,6 +653,7 @@
     <div class="section-header">
       <h2>BROWSE CANTEEN MENU</h2>
       <div class="section-line"></div>
+      <button class="pill-btn-outline" onclick="openRateModal()">Edit Rates</button>
     </div>
 
     <div class="menu-grid" id="menuGrid"></div>
@@ -615,6 +686,18 @@
           <button class="pill-btn-dark" style="width:100%; padding:11px;" onclick="pickRandomSponsor()">Pick Random Dost</button>
         </div>
       </div>
+
+      <!-- NEW DEAL CARD: Custom Extra Item -->
+      <div class="ticket-card">
+        <div class="ticket-top" style="background: var(--kfc-black);">
+          <h3>+ EXTRA ITEM</h3>
+          <small>Cold Drink / Extra Pav / Special</small>
+        </div>
+        <div class="ticket-bottom">
+          <p>Menu ke alawa kuch aur mangwaya hai toh seedha bucket mein add karein.</p>
+          <button class="pill-btn-dark" style="width:100%; padding:11px;" onclick="openCustomItemModal()">Add Custom Item</button>
+        </div>
+      </div>
     </div>
 
     <!-- Step 4: Live Hisaab / Khata Ledger -->
@@ -625,11 +708,20 @@
 
     <div class="ledger-box">
       <div id="ledgerList"></div>
-      <div style="margin-top: 14px; display: flex; gap: 10px;">
+      <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
         <button class="pill-btn-dark" style="flex:1; padding:10px;" onclick="shareLedgerWhatsApp()">Share Khata on WhatsApp</button>
+        <button class="pill-btn-outline" style="padding:10px;" onclick="undoLastOrder()">↩ Undo Last Bill</button>
         <button class="pill-btn-dark" style="background:#777;" onclick="resetAllData()">Reset All</button>
       </div>
     </div>
+
+    <!-- Step 5: NEW Recent Break Order Logs -->
+    <div class="section-header">
+      <h2>RECENT BREAK LOGS</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div id="historyList"></div>
 
   </div>
 
@@ -647,31 +739,64 @@
     <div class="modal-sheet">
       <div class="modal-header">
         <h2 style="font-size:20px;">YOUR ORDER BUCKET</h2>
-        <button class="close-btn" onclick="closeBucketModal()">✕</button>
+        <button class="close-btn" onclick="closeModal('bucketModal')">✕</button>
       </div>
 
       <div id="cartItemsList" style="margin-bottom: 14px;"></div>
 
       <label style="font-size:12px; font-weight:700;">BILL MODE CHUNEIN:</label>
       <select id="splitMode" onchange="renderCartSummary()">
-        <option value="contro">Equal Contro (Sab apna hissa denge)</option>
+        <option value="contro">Equal Contro (Sab barabar hissa denge)</option>
+        <option value="custom">Jisne Jo Khaya Wahi Dega (Custom Split)</option>
         <option value="treat">Aaj Ki Baari / Treat (Ek banda sabka dega)</option>
       </select>
+
+      <div id="customSplitContainer" style="display:none;"></div>
 
       <label style="font-size:12px; font-weight:700;">COUNTER PAR PAISE KAUN DE RAHA HAI?</label>
       <select id="payerSelect" onchange="renderCartSummary()"></select>
 
+      <label style="font-size:12px; font-weight:700;">PAYER UPI ID / NUMBER (OPTIONAL - WHATSAPP KE LIYE):</label>
+      <input type="text" id="payerUpiInput" placeholder="e.g. nadim@okicici ya 9876543210" oninput="saveUpiForPayer()" />
+
       <div class="bill-summary" id="billSummaryBox"></div>
 
       <button class="btn-kfc-red" style="width:100%;" onclick="confirmAndRecordOrder()">Confirm Order & Save Hisaab</button>
-      <button class="btn-whatsapp" onclick="sendOrderWhatsApp()">📲 Send Bill to WhatsApp Group</button>
+      <button class="btn-whatsapp" onclick="sendOrderWhatsApp()">📲 Send Bill + UPI to WhatsApp Group</button>
+    </div>
+  </div>
+
+  <!-- Custom Item Modal -->
+  <div class="modal-backdrop" id="customItemModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 style="font-size:20px;">ADD CUSTOM CANTEEN ITEM</h2>
+        <button class="close-btn" onclick="closeModal('customItemModal')">✕</button>
+      </div>
+      <label style="font-size:12px; font-weight:700;">ITEM KA NAAM:</label>
+      <input type="text" id="customName" placeholder="e.g. Cold Drink / Masala Dosa" />
+      <label style="font-size:12px; font-weight:700;">PRICE (₹):</label>
+      <input type="number" id="customPrice" placeholder="e.g. 40" />
+      <button class="btn-kfc-red" style="width:100%;" onclick="addCustomItemToCart()">Add to Bucket</button>
+    </div>
+  </div>
+
+  <!-- Edit Canteen Rates Modal -->
+  <div class="modal-backdrop" id="rateModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 style="font-size:20px;">UPDATE CANTEEN PRICES</h2>
+        <button class="close-btn" onclick="closeModal('rateModal')">✕</button>
+      </div>
+      <div id="rateEditorList"></div>
+      <button class="btn-kfc-red" style="width:100%;" onclick="saveUpdatedRates()">Save New Rates</button>
     </div>
   </div>
 
   <script>
     const FRIENDS = ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"];
 
-    const MENU_ITEMS = [
+    const DEFAULT_MENU = [
       { id: "medu", name: "Medu Vada (2 Pc)", price: 30, desc: "Crispy hot vada + sambar", emoji: "🍩" },
       { id: "chai", name: "Cutting Chai", price: 12, desc: "Kadak 10 AM break special", emoji: "☕" },
       { id: "samosa", name: "Samosa Pav", price: 20, desc: "Garama garam chutney ke saath", emoji: "🥟" },
@@ -681,24 +806,31 @@
     ];
 
     // Load saved state or initialize
-    let state = JSON.parse(localStorage.getItem("ngc_kfc_state")) || {
+    let state = JSON.parse(localStorage.getItem("ngc_kfc_state_v2")) || {
       turnIndex: 0,
       present: ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"],
       cart: {},
+      customItems: [],
+      menu: DEFAULT_MENU,
       balances: { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 },
+      upis: {},
       history: []
     };
 
     function saveState() {
-      localStorage.setItem("ngc_kfc_state", JSON.stringify(state));
+      localStorage.setItem("ngc_kfc_state_v2", JSON.stringify(state));
+    }
+
+    function getAllMenuItems() {
+      return [...state.menu, ...(state.customItems || [])];
     }
 
     // Live Break Clock
     function updateBreakClock() {
       const now = new Date();
       const mins = now.getHours() * 60 + now.getMinutes();
-      const breakStart = 10 * 60; // 10:00 AM
-      const breakEnd = 10 * 60 + 30; // 10:30 AM
+      const breakStart = 10 * 60;
+      const breakEnd = 10 * 60 + 30;
       const badge = document.getElementById("clockBadge");
 
       if (mins >= breakStart && mins <= breakEnd) {
@@ -715,7 +847,6 @@
     }
 
     function renderAll() {
-      // Turn Name
       const currentPerson = FRIENDS[state.turnIndex % FRIENDS.length];
       document.getElementById("currentTurnName").textContent = currentPerson.toUpperCase();
 
@@ -736,14 +867,14 @@
       // Menu Grid
       const grid = document.getElementById("menuGrid");
       grid.innerHTML = "";
-      MENU_ITEMS.forEach(item => {
+      getAllMenuItems().forEach(item => {
         const qty = state.cart[item.id] || 0;
         const card = document.createElement("div");
         card.className = "menu-card";
         card.innerHTML = `
           <div class="card-visual">
             <span class="price-tag">₹${item.price}</span>
-            <div class="food-emoji">${item.emoji}</div>
+            <div class="food-emoji">${item.emoji || "🍴"}</div>
           </div>
           <div class="card-body">
             <div class="card-title">${item.name}</div>
@@ -781,9 +912,31 @@
         if (bal > 0) statusHtml = `<span class="bal-pos">+₹${bal} (Lene hain)</span>`;
         if (bal < 0) statusHtml = `<span class="bal-neg">-₹${Math.abs(bal)} (Dene hain)</span>`;
 
-        row.innerHTML = `<strong>${name}</strong> ${statusHtml}`;
+        row.innerHTML = `
+          <div><strong>${name}</strong></div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            ${statusHtml}
+            ${bal !== 0 ? `<button class="settle-mini-btn" onclick="settlePerson('${name}')">Settle ₹</button>` : ""}
+          </div>
+        `;
         ledgerList.appendChild(row);
       });
+
+      // Recent History Logs
+      const historyList = document.getElementById("historyList");
+      if (!state.history || state.history.length === 0) {
+        historyList.innerHTML = `<p style="font-size:13px; color:#777;">Abhi tak koi break bill record nahi hua hai.</p>`;
+      } else {
+        historyList.innerHTML = state.history.slice(0, 6).map(h => `
+          <div class="history-item">
+            <div class="history-top">
+              <span>${h.date} • Paid by ${h.payer}</span>
+              <span style="color:var(--kfc-red);">₹${h.total}</span>
+            </div>
+            <div style="color:#555; font-size:12px;">${h.summary}</div>
+          </div>
+        `).join("");
+      }
 
       saveState();
     }
@@ -829,8 +982,9 @@
     function getCartTotals() {
       let totalItems = 0;
       let totalAmount = 0;
+      const allItems = getAllMenuItems();
       for (const [id, qty] of Object.entries(state.cart)) {
-        const item = MENU_ITEMS.find(m => m.id === id);
+        const item = allItems.find(m => m.id === id);
         if (item) {
           totalItems += qty;
           totalAmount += item.price * qty;
@@ -852,47 +1006,95 @@
       document.getElementById("bucketModal").classList.add("open");
     }
 
-    function closeBucketModal() {
-      document.getElementById("bucketModal").classList.remove("open");
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function saveUpiForPayer() {
+      const payer = document.getElementById("payerSelect").value;
+      const upi = document.getElementById("payerUpiInput").value.trim();
+      state.upis[payer] = upi;
+      saveState();
     }
 
     function renderCartSummary() {
       const listEl = document.getElementById("cartItemsList");
       const { totalItems, totalAmount, perHead } = getCartTotals();
+      const allItems = getAllMenuItems();
+
+      const payer = document.getElementById("payerSelect").value;
+      document.getElementById("payerUpiInput").value = state.upis[payer] || "";
 
       if (totalItems === 0) {
         listEl.innerHTML = `<p style="color:#777; font-size:13px;">Bucket khaali hai! Pehle Medu Vada ya Chai add karein.</p>`;
         document.getElementById("billSummaryBox").innerHTML = "Total Bill: ₹0";
+        document.getElementById("customSplitContainer").style.display = "none";
         return;
       }
 
       let itemsHtml = "";
       for (const [id, qty] of Object.entries(state.cart)) {
-        const item = MENU_ITEMS.find(m => m.id === id);
-        itemsHtml += `<div style="display:flex; justify-content:space-between; font-size:13px; padding:4px 0;">
-          <span>${item.name} × ${qty}</span>
-          <strong>₹${item.price * qty}</strong>
-        </div>`;
+        const item = allItems.find(m => m.id === id);
+        if (item) {
+          itemsHtml += `<div style="display:flex; justify-content:space-between; font-size:13px; padding:4px 0;">
+            <span>${item.name} × ${qty}</span>
+            <strong>₹${item.price * qty}</strong>
+          </div>`;
+        }
       }
       listEl.innerHTML = itemsHtml;
 
       const mode = document.getElementById("splitMode").value;
-      const payer = document.getElementById("payerSelect").value;
+      const customBox = document.getElementById("customSplitContainer");
       const summaryBox = document.getElementById("billSummaryBox");
 
-      if (mode === "contro") {
-        summaryBox.innerHTML = `
-          <strong>Total Bill:</strong> ₹${totalAmount}<br>
-          <strong>Present (${state.present.length}):</strong> ${state.present.join(", ")}<br>
-          <strong>Per Person Contro:</strong> ₹${perHead}<br>
-          <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, baaki sab ${payer} ko ₹${perHead} denge.
-        `;
+      if (mode === "custom") {
+        customBox.style.display = "block";
+        if (!customBox.dataset.rendered || customBox.dataset.total != totalAmount) {
+          customBox.dataset.rendered = "1";
+          customBox.dataset.total = totalAmount;
+          customBox.innerHTML = `<div class="custom-split-grid">
+            <div style="font-size:11px; font-weight:800; margin-bottom:8px; color:var(--kfc-red);">HAR DOST KA APNA BILL DAALEIN (TOTAL ₹${totalAmount}):</div>
+            ${state.present.map(p => `
+              <div class="custom-split-row">
+                <span>${p}</span>
+                <input type="number" class="custom-share-input" data-person="${p}" value="${Math.round(perHead)}" oninput="updateCustomSplitLive()" />
+              </div>
+            `).join("")}
+          </div>`;
+        }
+        updateCustomSplitLive();
       } else {
-        summaryBox.innerHTML = `
-          <strong>Total Bill:</strong> ₹${totalAmount}<br>
-          <strong>Mode:</strong> Full Treat by <strong>${payer}</strong> (Koi contro nahi, baari complete!)
-        `;
+        customBox.style.display = "none";
+        if (mode === "contro") {
+          summaryBox.innerHTML = `
+            <strong>Total Bill:</strong> ₹${totalAmount}<br>
+            <strong>Present (${state.present.length}):</strong> ${state.present.join(", ")}<br>
+            <strong>Per Person Contro:</strong> ₹${perHead}<br>
+            <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, baaki sab ${payer} ko ₹${perHead} denge.
+          `;
+        } else {
+          summaryBox.innerHTML = `
+            <strong>Total Bill:</strong> ₹${totalAmount}<br>
+            <strong>Mode:</strong> Full Treat by <strong>${payer}</strong> (Koi contro nahi, baari complete!)
+          `;
+        }
       }
+    }
+
+    function updateCustomSplitLive() {
+      const { totalAmount } = getCartTotals();
+      const payer = document.getElementById("payerSelect").value;
+      const inputs = document.querySelectorAll(".custom-share-input");
+      let enteredSum = 0;
+      inputs.forEach(inp => enteredSum += Number(inp.value || 0));
+      const diff = totalAmount - enteredSum;
+      const statusText = diff === 0 ? "✅ Exact Match!" : diff > 0 ? `⚠️ ₹${diff} kam hai` : `⚠️ ₹${Math.abs(diff)} zyada hai`;
+
+      document.getElementById("billSummaryBox").innerHTML = `
+        <strong>Total Bill:</strong> ₹${totalAmount} | <strong>Entered:</strong> ₹${enteredSum} (${statusText})<br>
+        <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, aur sab apna-apna hissa ${payer} ko denge.
+      `;
     }
 
     function confirmAndRecordOrder() {
@@ -901,22 +1103,114 @@
 
       const mode = document.getElementById("splitMode").value;
       const payer = document.getElementById("payerSelect").value;
+      const allItems = getAllMenuItems();
+
+      // Snapshot balances for Undo
+      const prevBalances = { ...state.balances };
+      const prevTurn = state.turnIndex;
+
+      let itemNames = [];
+      for (const [id, qty] of Object.entries(state.cart)) {
+        const it = allItems.find(m => m.id === id);
+        if (it) itemNames.push(`${it.name} x${qty}`);
+      }
 
       if (mode === "contro") {
-        // Payer paid full amount, each present person owes perHead
         state.balances[payer] = (state.balances[payer] || 0) + totalAmount;
         state.present.forEach(person => {
           state.balances[person] = (state.balances[person] || 0) - perHead;
         });
+      } else if (mode === "custom") {
+        const inputs = document.querySelectorAll(".custom-share-input");
+        let sum = 0;
+        inputs.forEach(inp => sum += Number(inp.value || 0));
+        if (Math.round(sum) !== Math.round(totalAmount)) {
+          return alert(`Custom split ka total (₹${sum}) aur bill total (₹${totalAmount}) barabar hona chahiye!`);
+        }
+        state.balances[payer] = (state.balances[payer] || 0) + totalAmount;
+        inputs.forEach(inp => {
+          const person = inp.dataset.person;
+          const share = Number(inp.value || 0);
+          state.balances[person] = (state.balances[person] || 0) - share;
+        });
       } else {
-        // Treat mode: advance turn automatically
         state.turnIndex = (FRIENDS.indexOf(payer) + 1) % FRIENDS.length;
       }
 
+      const nowStr = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + " " +
+                     new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+
+      state.history.unshift({
+        date: nowStr,
+        payer,
+        total: totalAmount,
+        mode,
+        summary: `${itemNames.join(", ")} (${mode.toUpperCase()})`,
+        prevBalances,
+        prevTurn
+      });
+
       state.cart = {};
       renderAll();
-      closeBucketModal();
-      alert("Order & Hisaab save ho gaya! Koi jhol-jhapaat nahi.");
+      closeModal("bucketModal");
+      alert("Order & Hisaab save ho gaya!");
+    }
+
+    function undoLastOrder() {
+      if (!state.history || state.history.length === 0) return alert("Undo karne ke liye koi order nahi hai!");
+      if (!confirm("Aakhri bill cancel karke hisaab wapas pehle jaisa karna hai?")) return;
+      const last = state.history.shift();
+      if (last.prevBalances) state.balances = last.prevBalances;
+      if (typeof last.prevTurn === "number") state.turnIndex = last.prevTurn;
+      renderAll();
+    }
+
+    function settlePerson(name) {
+      const bal = Math.round(state.balances[name] || 0);
+      if (bal === 0) return;
+      if (confirm(`${name} ka ₹${Math.abs(bal)} hisaab clear (₹0) karna hai?`)) {
+        state.balances[name] = 0;
+        renderAll();
+      }
+    }
+
+    function openCustomItemModal() {
+      document.getElementById("customItemModal").classList.add("open");
+    }
+
+    function addCustomItemToCart() {
+      const name = document.getElementById("customName").value.trim();
+      const price = Number(document.getElementById("customPrice").value);
+      if (!name || price <= 0) return alert("Sahi item naam aur price daalo bhai!");
+
+      const id = "custom_" + Date.now();
+      state.customItems.push({ id, name, price, desc: "Custom canteen add-on", emoji: "🍴" });
+      state.cart[id] = 1;
+      document.getElementById("customName").value = "";
+      document.getElementById("customPrice").value = "";
+      closeModal("customItemModal");
+      renderAll();
+    }
+
+    function openRateModal() {
+      const list = document.getElementById("rateEditorList");
+      list.innerHTML = state.menu.map(item => `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:14px;">${item.name}</strong>
+          <input type="number" class="rate-edit-input" data-id="${item.id}" value="${item.price}" style="width:90px; margin:0; text-align:right;" />
+        </div>
+      `).join("");
+      document.getElementById("rateModal").classList.add("open");
+    }
+
+    function saveUpdatedRates() {
+      document.querySelectorAll(".rate-edit-input").forEach(inp => {
+        const item = state.menu.find(m => m.id === inp.dataset.id);
+        const val = Number(inp.value);
+        if (item && val > 0) item.price = val;
+      });
+      closeModal("rateModal");
+      renderAll();
     }
 
     function sendOrderWhatsApp() {
@@ -925,23 +1219,33 @@
 
       const mode = document.getElementById("splitMode").value;
       const payer = document.getElementById("payerSelect").value;
+      const upi = state.upis[payer];
+      const allItems = getAllMenuItems();
 
       let lines = ["*NGC 10:00 AM BREAK BILL* 🍗☕"];
       for (const [id, qty] of Object.entries(state.cart)) {
-        const item = MENU_ITEMS.find(m => m.id === id);
-        lines.push(`• ${item.name} x${qty} = ₹${item.price * qty}`);
+        const item = allItems.find(m => m.id === id);
+        if (item) lines.push(`• ${item.name} x${qty} = ₹${item.price * qty}`);
       }
       lines.push(`\n*Total Bill:* ₹${totalAmount}`);
       if (mode === "contro") {
         lines.push(`*Present:* ${state.present.join(", ")}`);
         lines.push(`*Contro:* ₹${perHead} per head`);
         lines.push(`*Pay to:* ${payer}`);
+      } else if (mode === "custom") {
+        lines.push(`*Custom Split (Pay to ${payer}):*`);
+        document.querySelectorAll(".custom-share-input").forEach(inp => {
+          lines.push(`  - ${inp.dataset.person}: ₹${inp.value}`);
+        });
       } else {
         lines.push(`*Today's Sponsor:* ${payer} (Full Treat)`);
       }
 
-      const url = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank");
+      if (upi && mode !== "treat") {
+        lines.push(`*${payer} UPI:* ${upi}`);
+      }
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
 
     function shareLedgerWhatsApp() {
@@ -956,8 +1260,8 @@
     }
 
     function resetAllData() {
-      if (confirm("Saara purana khata aur hisaab zero karna hai?")) {
-        localStorage.removeItem("ngc_kfc_state");
+      if (confirm("Saara purana khata, logs aur hisaab zero karna hai?")) {
+        localStorage.removeItem("ngc_kfc_state_v2");
         location.reload();
       }
     }
