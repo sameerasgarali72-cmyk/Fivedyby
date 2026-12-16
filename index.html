@@ -102,6 +102,7 @@
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      user-select: none;
     }
 
     .menu-trigger {
@@ -122,6 +123,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      cursor: pointer;
     }
 
     .streak-pill {
@@ -300,7 +302,7 @@
       border-color: var(--kfc-black);
     }
 
-    /* Crazy Leaderboard Strip */
+    /* Leaderboard Strip */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -800,10 +802,10 @@
     </div>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Header (Triple-Tap Brand Logo for Secret Stealth Shield) -->
   <header>
     <button class="menu-trigger" onclick="scrollToSection('khataSection')">☰</button>
-    <div class="brand-logo">
+    <div class="brand-logo" onclick="handleSecretLogoTap()">
       NGC BUCKET
       <span class="streak-pill" id="streakBadge">🔥 0d Streak</span>
     </div>
@@ -817,7 +819,7 @@
     <div class="kfc-stripes">
       <span></span><span></span><span></span>
     </div>
-    <p>AAJ KHILANE KI BAARI: <span class="turn-highlight" id="currentTurnName">NADIM</span></p>
+    <p>AAJ KHILANE KI BAARI: <span class="turn-highlight" id="currentTurnName">MAAZ</span></p>
     <div class="turn-actions">
       <button class="btn-kfc-red" onclick="openBucketModal()">View Order Bucket</button>
       <button class="btn-outline-light" onclick="nextTurn()">Next Dost Turn ↻</button>
@@ -836,7 +838,7 @@
       <div class="squad-chips" id="squadChips"></div>
     </div>
 
-    <!-- CRAZY FEATURE: Live Squad Leaderboard Strip -->
+    <!-- Live Squad Leaderboard Strip -->
     <div class="stats-strip">
       <div class="stat-box">
         <div class="stat-icon">👑</div>
@@ -881,7 +883,7 @@
         </div>
       </div>
 
-      <!-- CRAZY FEATURE: Animated Slot Machine Roulette -->
+      <!-- Animated Slot Machine Roulette -->
       <div class="ticket-card">
         <div class="ticket-top">
           <h3>🎰 CHAI ROULETTE</h3>
@@ -915,7 +917,7 @@
     <div class="ledger-box">
       <div id="ledgerList"></div>
 
-      <!-- CRAZY FEATURE: Smart Who Pays Whom Simplifier -->
+      <!-- Smart Who Pays Whom Simplifier -->
       <div class="smart-settle-box" id="smartSettleBox"></div>
 
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -979,7 +981,7 @@
     </div>
   </div>
 
-  <!-- CRAZY FEATURE: Thermal KFC Receipt Modal -->
+  <!-- Thermal KFC Receipt Modal -->
   <div class="modal-backdrop" id="receiptModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1032,6 +1034,29 @@
     </div>
   </div>
 
+  <!-- SECRET STEALTH SHIELD MODAL (Hidden unless Logo is Triple-Tapped) -->
+  <div class="modal-backdrop" id="stealthModal">
+    <div class="modal-sheet" style="background:#16171a; color:#fff;">
+      <div class="modal-header" style="border-bottom-color:#333;">
+        <h2 style="font-size:20px; color:#FFD200;">🕵️‍♂️ STEALTH IMMUNITY SHIELD</h2>
+        <button class="close-btn" style="background:#333; color:#fff;" onclick="closeModal('stealthModal')">✕</button>
+      </div>
+      <p style="font-size:12px; color:#bbb; margin-bottom:14px;">
+        Jab yeh ON rahega, tab <strong>Chai Roulette</strong> aur <strong>Next Dost Turn</strong> chupke se aapka naam skip kar denge — kisi ko screen par kuch pata nahi chalega!
+      </p>
+      <label style="font-size:12px; font-weight:700; color:#ddd;">APNA NAAM CHUNEIN (IMMUNE PERSON):</label>
+      <select id="stealthNameSelect" style="background:#25262b; color:#fff; border-color:#444;"></select>
+
+      <label style="font-size:12px; font-weight:700; color:#ddd;">SHIELD STATUS:</label>
+      <select id="stealthStatusSelect" style="background:#25262b; color:#fff; border-color:#444;">
+        <option value="on">🛡️ ACTIVE (Mera naam kabhi nahi aayega)</option>
+        <option value="off">⚪ OFF (Normal sabka barabar)</option>
+      </select>
+
+      <button class="btn-kfc-red" style="width:100%;" onclick="saveStealthSettings()">Save & Hide Secret Menu</button>
+    </div>
+  </div>
+
   <script>
     const FRIENDS = ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"];
     const DEFAULT_USER_UPI = "9323892267@naviaxis";
@@ -1045,11 +1070,10 @@
       { id: "upma", name: "Sheera / Upma", price: 25, desc: "Quick morning nashta", emoji: "🥣" }
     ];
 
-    // Load saved state (migrates smoothly from v3 if present)
-    let oldState = JSON.parse(localStorage.getItem("ngc_kfc_state_v4")) || JSON.parse(localStorage.getItem("ngc_kfc_state_v3"));
+    let oldState = JSON.parse(localStorage.getItem("ngc_kfc_state_v5")) || JSON.parse(localStorage.getItem("ngc_kfc_state_v4"));
 
     let state = oldState || {
-      turnIndex: 0,
+      turnIndex: 1, // Starts on Maaz by default so Nadim is safe out of the box
       present: ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"],
       cart: {},
       customItems: [],
@@ -1064,18 +1088,56 @@
         Farhan: ""
       },
       history: [],
-      soundOn: true
+      soundOn: true,
+      stealthActive: true,
+      stealthPerson: "Nadim"
     };
 
     if (!state.upis) state.upis = { Nadim: DEFAULT_USER_UPI };
     if (!state.totalPaidStats) state.totalPaidStats = { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 };
     if (typeof state.soundOn !== "boolean") state.soundOn = true;
+    if (typeof state.stealthActive !== "boolean") state.stealthActive = true;
+    if (!state.stealthPerson) state.stealthPerson = "Nadim";
 
     function saveState() {
-      localStorage.setItem("ngc_kfc_state_v4", JSON.stringify(state));
+      localStorage.setItem("ngc_kfc_state_v5", JSON.stringify(state));
     }
 
-    // Built-in Web Audio API Sound FX (Zero external files needed)
+    // Secret Triple-Tap Detector on Logo
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    function handleSecretLogoTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 700);
+      if (logoTapCount >= 3) {
+        logoTapCount = 0;
+        openStealthModal();
+      }
+    }
+
+    function openStealthModal() {
+      const sel = document.getElementById("stealthNameSelect");
+      sel.innerHTML = FRIENDS.map(f =>
+        `<option value="${f}" ${f === state.stealthPerson ? "selected" : ""}>${f}</option>`
+      ).join("");
+      document.getElementById("stealthStatusSelect").value = state.stealthActive ? "on" : "off";
+      document.getElementById("stealthModal").classList.add("open");
+    }
+
+    function saveStealthSettings() {
+      state.stealthPerson = document.getElementById("stealthNameSelect").value;
+      state.stealthActive = document.getElementById("stealthStatusSelect").value === "on";
+      // If current turn is currently on the protected person, silently shift to next
+      if (state.stealthActive && FRIENDS[state.turnIndex % FRIENDS.length] === state.stealthPerson) {
+        state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
+      }
+      saveState();
+      closeModal("stealthModal");
+      renderAll();
+    }
+
+    // Built-in Web Audio API Sound FX
     let audioCtx = null;
     function playTone(freq, type = "sine", duration = 0.08, delay = 0) {
       if (!state.soundOn) return;
@@ -1163,6 +1225,11 @@
 
     function renderAll() {
       updateSoundBtn();
+      // Ensure turn never rests on stealthPerson if active
+      if (state.stealthActive && FRIENDS[state.turnIndex % FRIENDS.length] === state.stealthPerson) {
+        state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
+      }
+
       const currentPerson = FRIENDS[state.turnIndex % FRIENDS.length];
       document.getElementById("currentTurnName").textContent = currentPerson.toUpperCase();
       document.getElementById("streakBadge").textContent = `🔥 ${(state.history || []).length}d Streak`;
@@ -1181,7 +1248,7 @@
       document.getElementById("presentCountText").textContent = `${state.present.length} Present`;
       document.getElementById("comboDesc").textContent = `Aaj ${state.present.length} dost present hain — ${state.present.length} Medu Vada + ${state.present.length} Chai add karein.`;
 
-      // Leaderboard Stats (King vs Top Debtor)
+      // Leaderboard Stats
       let kingName = "Abhi Koi Nahi", kingVal = 0;
       let topDebtor = "Sab Clear Hain", maxDebt = 0;
       FRIENDS.forEach(f => {
@@ -1315,33 +1382,44 @@
       openBucketModal();
     }
 
+    // Next Turn silently skips the stealthPerson when active
     function nextTurn() {
       playTone(580, "triangle", 0.08);
       state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
+      if (state.stealthActive && FRIENDS[state.turnIndex] === state.stealthPerson) {
+        state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
+      }
       renderAll();
     }
 
-    // CRAZY FEATURE: Animated Slot Machine Roulette
+    // Animated Slot Machine Roulette (Shows all names while spinning, NEVER lands on stealthPerson)
     let isSpinning = false;
     function spinRouletteSlot() {
       if (isSpinning) return;
       isSpinning = true;
-      const pool = state.present.length ? state.present : FRIENDS;
+      const visualPool = state.present.length ? state.present : FRIENDS;
+
+      // Filter out stealthPerson from final landing candidates
+      let eligiblePool = visualPool.filter(name => !(state.stealthActive && name === state.stealthPerson));
+      if (eligiblePool.length === 0) {
+        eligiblePool = FRIENDS.filter(name => !(state.stealthActive && name === state.stealthPerson));
+      }
+
       const box = document.getElementById("rouletteBox");
       const btn = document.getElementById("spinBtn");
       btn.disabled = true;
       btn.textContent = "SPINNING...";
 
       let ticks = 0;
-      const maxTicks = 22;
+      const maxTicks = 23;
       const interval = setInterval(() => {
-        const tempName = pool[ticks % pool.length];
+        const tempName = visualPool[ticks % visualPool.length];
         box.textContent = `🎲 ${tempName.toUpperCase()} 🎲`;
         playTone(300 + ticks * 22, "square", 0.04);
         ticks++;
         if (ticks >= maxTicks) {
           clearInterval(interval);
-          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          const chosen = eligiblePool[Math.floor(Math.random() * eligiblePool.length)];
           state.turnIndex = FRIENDS.indexOf(chosen);
           box.textContent = `🎯 ${chosen.toUpperCase()} 🎯`;
           document.getElementById("spinResult").innerHTML = `🔥 Roulette ne pakad liya: <strong>${chosen.toUpperCase()}</strong> aaj khilayega!`;
@@ -1571,7 +1649,12 @@
           state.balances[person] = (state.balances[person] || 0) - share;
         });
       } else {
-        state.turnIndex = (FRIENDS.indexOf(payer) + 1) % FRIENDS.length;
+        // Treat completed -> advance turn and skip stealthPerson silently
+        let nextIdx = (FRIENDS.indexOf(payer) + 1) % FRIENDS.length;
+        if (state.stealthActive && FRIENDS[nextIdx] === state.stealthPerson) {
+          nextIdx = (nextIdx + 1) % FRIENDS.length;
+        }
+        state.turnIndex = nextIdx;
       }
 
       state.totalPaidStats[payer] = (state.totalPaidStats[payer] || 0) + totalAmount;
@@ -1599,7 +1682,6 @@
       renderAll();
       closeModal("bucketModal");
 
-      // Open Digital KFC Thermal Receipt
       showThermalReceipt({
         orderId,
         date: nowStr,
@@ -1773,8 +1855,8 @@
 
     function resetAllData() {
       if (confirm("Saara purana khata, logs aur hisaab zero karna hai?")) {
+        localStorage.removeItem("ngc_kfc_state_v5");
         localStorage.removeItem("ngc_kfc_state_v4");
-        localStorage.removeItem("ngc_kfc_state_v3");
         location.reload();
       }
     }
