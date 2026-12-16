@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGC BREAK CLUB | Official 10 AM Canteen Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --kfc-red: #E4002B;
+      --kfc-red-dark: #b80022;
+      --kfc-black: #202124;
+      --kfc-gray-bg: #F8F7F5;
+      --kfc-border: #E3E3E3;
+      --white: #FFFFFF;
+      --green: #137333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--kfc-black);
+      padding-bottom: 90px;
+    }
+
+    h1, h2, h3, .oswald {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Top Location Bar (Exact KFC Style) */
+    .top-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--kfc-border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .location-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #494949;
+    }
+
+    .pin-dot {
+      color: var(--kfc-red);
+      font-size: 14px;
+    }
+
+    .pill-btn-dark {
+      background: var(--kfc-black);
+      color: var(--white);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .menu-trigger {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--kfc-black);
+    }
+
+    .brand-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--kfc-red);
+      letter-spacing: 1px;
+      font-style: italic;
+    }
+
+    .bucket-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .bucket-icon {
+      width: 36px;
+      height: 36px;
+      border: 2.5px solid var(--kfc-black);
+      border-top: 4px solid var(--kfc-red);
+      border-radius: 4px 4px 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--kfc-black);
+      background: var(--white);
+    }
+
+    /* KFC Dark Hero Bar (Turn Tracker) */
+    .turn-banner {
+      background: var(--kfc-black);
+      color: var(--white);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .turn-banner p {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      color: #f1f1f1;
+    }
+
+    .turn-highlight {
+      color: #FFD200;
+      font-size: 18px;
+    }
+
+    .turn-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-kfc-red {
+      background: var(--kfc-red);
+      color: var(--white);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-kfc-red:active {
+      transform: scale(0.97);
+      background: var(--kfc-red-dark);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      padding: 11px 20px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Stripes Decoration */
+    .kfc-stripes {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .kfc-stripes span {
+      width: 10px;
+      height: 22px;
+      background: var(--kfc-red);
+      display: inline-block;
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 16px;
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      white-space: nowrap;
+    }
+
+    .section-line {
+      height: 1px;
+      background: var(--kfc-border);
+      width: 100%;
+    }
+
+    /* Squad Attendance Chips */
+    .squad-bar {
+      background: var(--kfc-gray-bg);
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .squad-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #555;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .squad-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .member-chip {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--kfc-border);
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .member-chip.active {
+      background: var(--kfc-black);
+      color: var(--white);
+      border-color: var(--kfc-black);
+    }
+
+    /* Menu Grid (Exact KFC 2-Column Card Style) */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 650px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .menu-card {
+      background: var(--kfc-gray-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #eceae6;
+    }
+
+    .card-visual {
+      background: linear-gradient(135deg, #fff5f6 0%, #f1efec 100%);
+      height: 115px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 10px;
+    }
+
+    .food-emoji {
+      font-size: 46px;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--kfc-black);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .card-body {
+      padding: 12px;
+      text-align: center;
+      background: var(--white);
+    }
+
+    .card-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .add-btn {
+      background: var(--kfc-red);
+      color: var(--white);
+      border: none;
+      width: 100%;
+      padding: 9px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--kfc-black);
+      color: var(--white);
+      border-radius: 20px;
+      width: 100%;
+      padding: 4px 10px;
+    }
+
+    .stepper button {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 6px;
+    }
+
+    /* KFC Ticket-Style Deals / Tie-Breaker Section */
+    .deals-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .ticket-card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid var(--kfc-border);
+    }
+
+    .ticket-top {
+      background: var(--kfc-red);
+      color: var(--white);
+      padding: 20px 14px;
+      border-bottom: 3px dashed var(--white);
+    }
+
+    .ticket-top h3 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .ticket-bottom {
+      padding: 16px;
+    }
+
+    .ticket-bottom p {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 14px;
+      min-height: 36px;
+    }
+
+    /* Khata / Ledger Table */
+    .ledger-box {
+      background: var(--kfc-gray-bg);
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid var(--kfc-border);
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e0dc;
+      font-size: 14px;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .bal-pos {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .bal-neg {
+      color: var(--kfc-red);
+      font-weight: 800;
+    }
+
+    /* Bottom Floating Checkout Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--kfc-black);
+      color: var(--white);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 99;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--white);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 18px 18px 0 0;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--kfc-border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #f1f1f1;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid var(--kfc-border);
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .bill-summary {
+      background: var(--kfc-gray-bg);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: var(--white);
+      border: none;
+      width: 100%;
+      padding: 13px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="location-info">
+      <span class="pin-dot">📍</span>
+      <span>Narayan Guru College • 10:00 AM Break</span>
+    </div>
+    <button class="pill-btn-dark" id="clockBadge">7:00 - 12:00</button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header>
+    <button class="menu-trigger" onclick="scrollToSection('khataSection')">☰</button>
+    <div class="brand-logo">NGC BUCKET</div>
+    <button class="bucket-btn" onclick="openBucketModal()">
+      <div class="bucket-icon" id="headerBucketCount">0</div>
+    </button>
+  </header>
+
+  <!-- KFC Black Strip (Daily Turn Banner) -->
+  <section class="turn-banner">
+    <div class="kfc-stripes">
+      <span></span><span></span><span></span>
+    </div>
+    <p>AAJ KHILANE KI BAARI: <span class="turn-highlight" id="currentTurnName">NADIM</span></p>
+    <div class="turn-actions">
+      <button class="btn-kfc-red" onclick="openBucketModal()">View Order Bucket</button>
+      <button class="btn-outline-light" onclick="nextTurn()">Next Dost Turn ↻</button>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- Step 1: Attendance / Contro Selector -->
+    <div class="squad-bar">
+      <div class="squad-title">
+        <span>AAJ BREAK MEIN KAUN-KAUN HAI? (TAP TO TOGGLE)</span>
+        <span id="presentCountText">5 Present</span>
+      </div>
+      <div class="squad-chips" id="squadChips"></div>
+    </div>
+
+    <!-- Step 2: Browse Canteen Menu -->
+    <div class="section-header">
+      <h2>BROWSE CANTEEN MENU</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <!-- Step 3: KFC Ticket Style Special Actions -->
+    <div class="section-header">
+      <h2>NO JHOL-JHAPAAT DEALS</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="deals-row">
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <h3>5x MEDU + 5x CHAI</h3>
+          <small>1-Click Full Squad Combo</small>
+        </div>
+        <div class="ticket-bottom">
+          <p id="comboDesc">Present doston ke hisaab se turant Medu Vada aur Chai bucket mein add karein.</p>
+          <button class="pill-btn-dark" style="width:100%; padding:11px;" onclick="addSquadCombo()">Apply Squad Combo</button>
+        </div>
+      </div>
+
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <h3>RANDOM SPONSOR</h3>
+          <small>Confused? Let Bucket Decide</small>
+        </div>
+        <div class="ticket-bottom">
+          <p id="spinResult">Agar koi maan nahi raha toh random spinner se aaj ka sponsor chunein.</p>
+          <button class="pill-btn-dark" style="width:100%; padding:11px;" onclick="pickRandomSponsor()">Pick Random Dost</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Live Hisaab / Khata Ledger -->
+    <div class="section-header" id="khataSection">
+      <h2>SQUAD KHATA & CONTRO LEDGER</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="ledger-box">
+      <div id="ledgerList"></div>
+      <div style="margin-top: 14px; display: flex; gap: 10px;">
+        <button class="pill-btn-dark" style="flex:1; padding:10px;" onclick="shareLedgerWhatsApp()">Share Khata on WhatsApp</button>
+        <button class="pill-btn-dark" style="background:#777;" onclick="resetAllData()">Reset All</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Sticky Bar -->
+  <div class="bottom-bar">
+    <div>
+      <div style="font-size:11px; color:#bbb;">TOTAL BILL (<span id="bottomItemCount">0</span> ITEMS)</div>
+      <div style="font-size:18px; font-weight:800;">₹<span id="bottomTotal">0</span> <span style="font-size:12px; font-weight:400; color:#FFD200;">(₹<span id="bottomPerHead">0</span>/head)</span></div>
+    </div>
+    <button class="btn-kfc-red" style="padding:10px 20px;" onclick="openBucketModal()">Checkout & Split →</button>
+  </div>
+
+  <!-- Checkout & Split Modal -->
+  <div class="modal-backdrop" id="bucketModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 style="font-size:20px;">YOUR ORDER BUCKET</h2>
+        <button class="close-btn" onclick="closeBucketModal()">✕</button>
+      </div>
+
+      <div id="cartItemsList" style="margin-bottom: 14px;"></div>
+
+      <label style="font-size:12px; font-weight:700;">BILL MODE CHUNEIN:</label>
+      <select id="splitMode" onchange="renderCartSummary()">
+        <option value="contro">Equal Contro (Sab apna hissa denge)</option>
+        <option value="treat">Aaj Ki Baari / Treat (Ek banda sabka dega)</option>
+      </select>
+
+      <label style="font-size:12px; font-weight:700;">COUNTER PAR PAISE KAUN DE RAHA HAI?</label>
+      <select id="payerSelect" onchange="renderCartSummary()"></select>
+
+      <div class="bill-summary" id="billSummaryBox"></div>
+
+      <button class="btn-kfc-red" style="width:100%;" onclick="confirmAndRecordOrder()">Confirm Order & Save Hisaab</button>
+      <button class="btn-whatsapp" onclick="sendOrderWhatsApp()">📲 Send Bill to WhatsApp Group</button>
+    </div>
+  </div>
+
+  <script>
+    const FRIENDS = ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"];
+
+    const MENU_ITEMS = [
+      { id: "medu", name: "Medu Vada (2 Pc)", price: 30, desc: "Crispy hot vada + sambar", emoji: "🍩" },
+      { id: "chai", name: "Cutting Chai", price: 12, desc: "Kadak 10 AM break special", emoji: "☕" },
+      { id: "samosa", name: "Samosa Pav", price: 20, desc: "Garama garam chutney ke saath", emoji: "🥟" },
+      { id: "idli", name: "Idli Vada Mix", price: 35, desc: "1 Idli + 1 Medu Vada", emoji: "🍽️" },
+      { id: "bun", name: "Bun Maska", price: 25, desc: "Chai ke saath best combo", emoji: "🥯" },
+      { id: "upma", name: "Sheera / Upma", price: 25, desc: "Quick morning nashta", emoji: "🥣" }
+    ];
+
+    // Load saved state or initialize
+    let state = JSON.parse(localStorage.getItem("ngc_kfc_state")) || {
+      turnIndex: 0,
+      present: ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"],
+      cart: {},
+      balances: { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 },
+      history: []
+    };
+
+    function saveState() {
+      localStorage.setItem("ngc_kfc_state", JSON.stringify(state));
+    }
+
+    // Live Break Clock
+    function updateBreakClock() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const breakStart = 10 * 60; // 10:00 AM
+      const breakEnd = 10 * 60 + 30; // 10:30 AM
+      const badge = document.getElementById("clockBadge");
+
+      if (mins >= breakStart && mins <= breakEnd) {
+        badge.textContent = "🔥 BREAK LIVE NOW";
+        badge.style.background = "#E4002B";
+      } else if (mins < breakStart && mins >= 7 * 60) {
+        const diff = breakStart - mins;
+        badge.textContent = `Break in ${diff}m`;
+        badge.style.background = "#202124";
+      } else {
+        badge.textContent = "7:00 - 12:00 Shift";
+        badge.style.background = "#202124";
+      }
+    }
+
+    function renderAll() {
+      // Turn Name
+      const currentPerson = FRIENDS[state.turnIndex % FRIENDS.length];
+      document.getElementById("currentTurnName").textContent = currentPerson.toUpperCase();
+
+      // Squad Chips
+      const chipsContainer = document.getElementById("squadChips");
+      chipsContainer.innerHTML = "";
+      FRIENDS.forEach(name => {
+        const isPresent = state.present.includes(name);
+        const btn = document.createElement("button");
+        btn.className = `member-chip ${isPresent ? "active" : ""}`;
+        btn.innerHTML = `${isPresent ? "✓" : "+"} ${name}`;
+        btn.onclick = () => togglePresence(name);
+        chipsContainer.appendChild(btn);
+      });
+      document.getElementById("presentCountText").textContent = `${state.present.length} Present`;
+      document.getElementById("comboDesc").textContent = `Aaj ${state.present.length} dost present hain — ${state.present.length} Medu Vada + ${state.present.length} Chai add karein.`;
+
+      // Menu Grid
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = "";
+      MENU_ITEMS.forEach(item => {
+        const qty = state.cart[item.id] || 0;
+        const card = document.createElement("div");
+        card.className = "menu-card";
+        card.innerHTML = `
+          <div class="card-visual">
+            <span class="price-tag">₹${item.price}</span>
+            <div class="food-emoji">${item.emoji}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.name}</div>
+            <div class="card-sub">${item.desc}</div>
+            <div class="qty-control">
+              ${qty === 0
+                ? `<button class="add-btn" onclick="updateQty('${item.id}', 1)">Add to Bucket</button>`
+                : `<div class="stepper">
+                    <button onclick="updateQty('${item.id}', -1)">−</button>
+                    <span>${qty}</span>
+                    <button onclick="updateQty('${item.id}', 1)">+</button>
+                  </div>`
+              }
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Totals
+      const { totalItems, totalAmount, perHead } = getCartTotals();
+      document.getElementById("headerBucketCount").textContent = totalItems;
+      document.getElementById("bottomItemCount").textContent = totalItems;
+      document.getElementById("bottomTotal").textContent = totalAmount;
+      document.getElementById("bottomPerHead").textContent = perHead;
+
+      // Ledger
+      const ledgerList = document.getElementById("ledgerList");
+      ledgerList.innerHTML = "";
+      FRIENDS.forEach(name => {
+        const bal = Math.round(state.balances[name] || 0);
+        const row = document.createElement("div");
+        row.className = "ledger-row";
+        let statusHtml = `<span style="color:#666; font-weight:700;">Settled (₹0)</span>`;
+        if (bal > 0) statusHtml = `<span class="bal-pos">+₹${bal} (Lene hain)</span>`;
+        if (bal < 0) statusHtml = `<span class="bal-neg">-₹${Math.abs(bal)} (Dene hain)</span>`;
+
+        row.innerHTML = `<strong>${name}</strong> ${statusHtml}`;
+        ledgerList.appendChild(row);
+      });
+
+      saveState();
+    }
+
+    function togglePresence(name) {
+      if (state.present.includes(name)) {
+        if (state.present.length === 1) return alert("Kam se kam 1 dost toh break mein hona chahiye!");
+        state.present = state.present.filter(n => n !== name);
+      } else {
+        state.present.push(name);
+      }
+      renderAll();
+    }
+
+    function updateQty(id, delta) {
+      const next = (state.cart[id] || 0) + delta;
+      if (next <= 0) delete state.cart[id];
+      else state.cart[id] = next;
+      renderAll();
+    }
+
+    function addSquadCombo() {
+      const count = state.present.length;
+      state.cart["medu"] = (state.cart["medu"] || 0) + count;
+      state.cart["chai"] = (state.cart["chai"] || 0) + count;
+      renderAll();
+      openBucketModal();
+    }
+
+    function nextTurn() {
+      state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
+      renderAll();
+    }
+
+    function pickRandomSponsor() {
+      const pool = state.present.length ? state.present : FRIENDS;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      state.turnIndex = FRIENDS.indexOf(chosen);
+      document.getElementById("spinResult").innerHTML = `🎉 Bucket ne chuna hai: <strong>${chosen.toUpperCase()}</strong> aaj party dega!`;
+      renderAll();
+    }
+
+    function getCartTotals() {
+      let totalItems = 0;
+      let totalAmount = 0;
+      for (const [id, qty] of Object.entries(state.cart)) {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        if (item) {
+          totalItems += qty;
+          totalAmount += item.price * qty;
+        }
+      }
+      const headCount = state.present.length || 1;
+      const perHead = Math.round((totalAmount / headCount) * 10) / 10;
+      return { totalItems, totalAmount, perHead };
+    }
+
+    function openBucketModal() {
+      const payerSelect = document.getElementById("payerSelect");
+      const currentTurnPerson = FRIENDS[state.turnIndex % FRIENDS.length];
+      payerSelect.innerHTML = FRIENDS.map(f =>
+        `<option value="${f}" ${f === currentTurnPerson ? "selected" : ""}>${f}</option>`
+      ).join("");
+
+      renderCartSummary();
+      document.getElementById("bucketModal").classList.add("open");
+    }
+
+    function closeBucketModal() {
+      document.getElementById("bucketModal").classList.remove("open");
+    }
+
+    function renderCartSummary() {
+      const listEl = document.getElementById("cartItemsList");
+      const { totalItems, totalAmount, perHead } = getCartTotals();
+
+      if (totalItems === 0) {
+        listEl.innerHTML = `<p style="color:#777; font-size:13px;">Bucket khaali hai! Pehle Medu Vada ya Chai add karein.</p>`;
+        document.getElementById("billSummaryBox").innerHTML = "Total Bill: ₹0";
+        return;
+      }
+
+      let itemsHtml = "";
+      for (const [id, qty] of Object.entries(state.cart)) {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        itemsHtml += `<div style="display:flex; justify-content:space-between; font-size:13px; padding:4px 0;">
+          <span>${item.name} × ${qty}</span>
+          <strong>₹${item.price * qty}</strong>
+        </div>`;
+      }
+      listEl.innerHTML = itemsHtml;
+
+      const mode = document.getElementById("splitMode").value;
+      const payer = document.getElementById("payerSelect").value;
+      const summaryBox = document.getElementById("billSummaryBox");
+
+      if (mode === "contro") {
+        summaryBox.innerHTML = `
+          <strong>Total Bill:</strong> ₹${totalAmount}<br>
+          <strong>Present (${state.present.length}):</strong> ${state.present.join(", ")}<br>
+          <strong>Per Person Contro:</strong> ₹${perHead}<br>
+          <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, baaki sab ${payer} ko ₹${perHead} denge.
+        `;
+      } else {
+        summaryBox.innerHTML = `
+          <strong>Total Bill:</strong> ₹${totalAmount}<br>
+          <strong>Mode:</strong> Full Treat by <strong>${payer}</strong> (Koi contro nahi, baari complete!)
+        `;
+      }
+    }
+
+    function confirmAndRecordOrder() {
+      const { totalItems, totalAmount, perHead } = getCartTotals();
+      if (totalItems === 0) return alert("Bucket mein kuch toh add karo bhai!");
+
+      const mode = document.getElementById("splitMode").value;
+      const payer = document.getElementById("payerSelect").value;
+
+      if (mode === "contro") {
+        // Payer paid full amount, each present person owes perHead
+        state.balances[payer] = (state.balances[payer] || 0) + totalAmount;
+        state.present.forEach(person => {
+          state.balances[person] = (state.balances[person] || 0) - perHead;
+        });
+      } else {
+        // Treat mode: advance turn automatically
+        state.turnIndex = (FRIENDS.indexOf(payer) + 1) % FRIENDS.length;
+      }
+
+      state.cart = {};
+      renderAll();
+      closeBucketModal();
+      alert("Order & Hisaab save ho gaya! Koi jhol-jhapaat nahi.");
+    }
+
+    function sendOrderWhatsApp() {
+      const { totalItems, totalAmount, perHead } = getCartTotals();
+      if (totalItems === 0) return alert("Bucket khaali hai!");
+
+      const mode = document.getElementById("splitMode").value;
+      const payer = document.getElementById("payerSelect").value;
+
+      let lines = ["*NGC 10:00 AM BREAK BILL* 🍗☕"];
+      for (const [id, qty] of Object.entries(state.cart)) {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        lines.push(`• ${item.name} x${qty} = ₹${item.price * qty}`);
+      }
+      lines.push(`\n*Total Bill:* ₹${totalAmount}`);
+      if (mode === "contro") {
+        lines.push(`*Present:* ${state.present.join(", ")}`);
+        lines.push(`*Contro:* ₹${perHead} per head`);
+        lines.push(`*Pay to:* ${payer}`);
+      } else {
+        lines.push(`*Today's Sponsor:* ${payer} (Full Treat)`);
+      }
+
+      const url = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    function shareLedgerWhatsApp() {
+      let lines = ["*NARAYAN GURU SQUAD KHATA* 📊"];
+      FRIENDS.forEach(f => {
+        const bal = Math.round(state.balances[f] || 0);
+        const tag = bal > 0 ? `+₹${bal} (Lene hain)` : bal < 0 ? `-₹${Math.abs(bal)} (Dene hain)` : "₹0 (Clear)";
+        lines.push(`• ${f}: ${tag}`);
+      });
+      lines.push(`\n*Next Khilane Ki Baari:* ${FRIENDS[state.turnIndex % FRIENDS.length]}`);
+      window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    function resetAllData() {
+      if (confirm("Saara purana khata aur hisaab zero karna hai?")) {
+        localStorage.removeItem("ngc_kfc_state");
+        location.reload();
+      }
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    updateBreakClock();
+    setInterval(updateBreakClock, 30000);
+    renderAll();
+  </script>
+</body>
+</html>
