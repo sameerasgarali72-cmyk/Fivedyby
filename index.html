@@ -6,7 +6,7 @@
   <title>NGC BREAK CLUB | Official 10 AM Canteen Order</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --kfc-red: #E4002B;
@@ -16,6 +16,7 @@
       --kfc-border: #E3E3E3;
       --white: #FFFFFF;
       --green: #137333;
+      --gold: #FFD200;
     }
 
     * {
@@ -47,6 +48,7 @@
       align-items: center;
       font-size: 12px;
       font-weight: 600;
+      gap: 8px;
     }
 
     .location-info {
@@ -59,6 +61,12 @@
     .pin-dot {
       color: var(--kfc-red);
       font-size: 14px;
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .pill-btn-dark {
@@ -111,6 +119,21 @@
       color: var(--kfc-red);
       letter-spacing: 1px;
       font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .streak-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 11px;
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 800;
     }
 
     .bucket-btn {
@@ -120,6 +143,7 @@
       cursor: pointer;
       display: flex;
       align-items: center;
+      gap: 10px;
     }
 
     .bucket-icon {
@@ -154,8 +178,8 @@
     }
 
     .turn-highlight {
-      color: #FFD200;
-      font-size: 18px;
+      color: var(--gold);
+      font-size: 20px;
     }
 
     .turn-actions {
@@ -186,7 +210,7 @@
       background: transparent;
       color: var(--white);
       border: 1.5px solid rgba(255,255,255,0.4);
-      padding: 11px 20px;
+      padding: 11px 18px;
       border-radius: 25px;
       font-weight: 700;
       font-size: 13px;
@@ -237,7 +261,7 @@
       background: var(--kfc-gray-bg);
       padding: 14px;
       border-radius: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
       border: 1px solid #eceae6;
     }
 
@@ -274,6 +298,41 @@
       background: var(--kfc-black);
       color: var(--white);
       border-color: var(--kfc-black);
+    }
+
+    /* Crazy Leaderboard Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border: 1.5px solid var(--kfc-border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-icon {
+      font-size: 26px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: #777;
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      color: var(--kfc-black);
     }
 
     /* Menu Grid */
@@ -384,7 +443,7 @@
       padding: 0 6px;
     }
 
-    /* KFC Ticket-Style Deals */
+    /* KFC Ticket-Style Deals + Slot Roulette */
     .deals-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -423,6 +482,18 @@
       min-height: 36px;
     }
 
+    .roulette-display {
+      background: var(--kfc-black);
+      color: var(--gold);
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1px;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 2px solid var(--gold);
+    }
+
     /* Khata / Ledger Table */
     .ledger-box {
       background: var(--kfc-gray-bg);
@@ -455,6 +526,27 @@
       font-weight: 800;
     }
 
+    .badge-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      margin-left: 5px;
+      text-transform: uppercase;
+    }
+
+    .badge-king {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+
+    .badge-debt {
+      background: #fdecea;
+      color: var(--kfc-red);
+      border: 1px solid #f5c6cb;
+    }
+
     .settle-mini-btn {
       background: var(--white);
       border: 1px solid #ccc;
@@ -469,6 +561,15 @@
       background: var(--kfc-black);
       color: var(--white);
       border-color: var(--kfc-black);
+    }
+
+    .smart-settle-box {
+      background: var(--white);
+      border: 1.5px dashed var(--kfc-black);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 12px;
     }
 
     /* Order History Logs */
@@ -550,7 +651,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.65);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -646,6 +747,43 @@
       padding: 6px 8px;
       text-align: right;
     }
+
+    /* Thermal KFC Receipt Styling */
+    .thermal-receipt {
+      background: #fffdf7;
+      border: 1px solid #dcd7c9;
+      padding: 18px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: #111;
+      position: relative;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      margin-bottom: 14px;
+    }
+    .thermal-receipt * {
+      font-family: 'Space Mono', monospace;
+    }
+    .receipt-stamp {
+      display: inline-block;
+      border: 2px solid var(--kfc-red);
+      color: var(--kfc-red);
+      font-weight: 700;
+      padding: 3px 10px;
+      transform: rotate(-4deg);
+      margin: 8px 0;
+      font-size: 13px;
+    }
+    .barcode-bars {
+      height: 28px;
+      margin-top: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        #111 0px, #111 2px,
+        transparent 2px, transparent 5px,
+        #111 5px, #111 8px,
+        transparent 8px, transparent 10px
+      );
+    }
   </style>
 </head>
 <body>
@@ -654,15 +792,21 @@
   <div class="top-bar">
     <div class="location-info">
       <span class="pin-dot">📍</span>
-      <span>Narayan Guru College • 10:00 AM Break</span>
+      <span>Narayan Guru College • 10 AM Break</span>
     </div>
-    <button class="pill-btn-dark" id="clockBadge">7:00 - 12:00</button>
+    <div class="top-badges">
+      <button class="pill-btn-outline" id="soundToggleBtn" onclick="toggleSound()">🔊 SFX</button>
+      <button class="pill-btn-dark" id="clockBadge">7:00 - 12:00</button>
+    </div>
   </div>
 
   <!-- Sticky Header -->
   <header>
     <button class="menu-trigger" onclick="scrollToSection('khataSection')">☰</button>
-    <div class="brand-logo">NGC BUCKET</div>
+    <div class="brand-logo">
+      NGC BUCKET
+      <span class="streak-pill" id="streakBadge">🔥 0d Streak</span>
+    </div>
     <button class="bucket-btn" onclick="openBucketModal()">
       <div class="bucket-icon" id="headerBucketCount">0</div>
     </button>
@@ -692,6 +836,24 @@
       <div class="squad-chips" id="squadChips"></div>
     </div>
 
+    <!-- CRAZY FEATURE: Live Squad Leaderboard Strip -->
+    <div class="stats-strip">
+      <div class="stat-box">
+        <div class="stat-icon">👑</div>
+        <div>
+          <div class="stat-label">Canteen King (Top Payer)</div>
+          <div class="stat-val" id="kingStatName">Abhi Koi Nahi</div>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">🚨</div>
+        <div>
+          <div class="stat-label">Sabse Zyada Baaki</div>
+          <div class="stat-val" id="debtStatName">Sab Clear Hain</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Step 2: Browse Canteen Menu -->
     <div class="section-header">
       <h2>BROWSE CANTEEN MENU</h2>
@@ -701,7 +863,7 @@
 
     <div class="menu-grid" id="menuGrid"></div>
 
-    <!-- Step 3: KFC Ticket Style Special Actions -->
+    <!-- Step 3: KFC Ticket Style Special Actions + Slot Roulette -->
     <div class="section-header">
       <h2>NO JHOL-JHAPAAT DEALS</h2>
       <div class="section-line"></div>
@@ -719,14 +881,16 @@
         </div>
       </div>
 
+      <!-- CRAZY FEATURE: Animated Slot Machine Roulette -->
       <div class="ticket-card">
         <div class="ticket-top">
-          <h3>RANDOM SPONSOR</h3>
-          <small>Confused? Let Bucket Decide</small>
+          <h3>🎰 CHAI ROULETTE</h3>
+          <small>Animated Bakra Selector</small>
         </div>
         <div class="ticket-bottom">
-          <p id="spinResult">Agar koi maan nahi raha toh random spinner se aaj ka sponsor chunein.</p>
-          <button class="pill-btn-dark" style="width:100%; padding:11px;" onclick="pickRandomSponsor()">Pick Random Dost</button>
+          <div class="roulette-display" id="rouletteBox">READY TO SPIN</div>
+          <p id="spinResult" style="min-height:20px; margin-bottom:10px;">Confused ho ki aaj kaun dega? Slot ghumao!</p>
+          <button class="btn-kfc-red" id="spinBtn" style="width:100%; padding:10px;" onclick="spinRouletteSlot()">🎰 SPIN THE BUCKET</button>
         </div>
       </div>
 
@@ -750,6 +914,10 @@
 
     <div class="ledger-box">
       <div id="ledgerList"></div>
+
+      <!-- CRAZY FEATURE: Smart Who Pays Whom Simplifier -->
+      <div class="smart-settle-box" id="smartSettleBox"></div>
+
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
         <button class="pill-btn-dark" style="flex:1; padding:10px;" onclick="shareLedgerWhatsApp()">Share Khata on WhatsApp</button>
         <button class="pill-btn-outline" style="padding:10px;" onclick="undoLastOrder()">↩ Undo Last Bill</button>
@@ -806,8 +974,21 @@
 
       <div class="bill-summary" id="billSummaryBox"></div>
 
-      <button class="btn-kfc-red" style="width:100%;" onclick="confirmAndRecordOrder()">Confirm Order & Save Hisaab</button>
+      <button class="btn-kfc-red" style="width:100%;" onclick="confirmAndRecordOrder()">Confirm Order & Print Receipt 🧾</button>
       <button class="btn-whatsapp" onclick="sendOrderWhatsApp()">📲 Send Bill + UPI to WhatsApp Group</button>
+    </div>
+  </div>
+
+  <!-- CRAZY FEATURE: Thermal KFC Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 style="font-size:20px;">OFFICIAL CANTEEN RECEIPT</h2>
+        <button class="close-btn" onclick="closeModal('receiptModal')">✕</button>
+      </div>
+      <div id="thermalReceiptBody"></div>
+      <button class="btn-whatsapp" id="receiptWaBtn">📲 Share Receipt on WhatsApp</button>
+      <button class="pill-btn-dark" style="width:100%; padding:12px; margin-top:8px;" onclick="closeModal('receiptModal')">Done</button>
     </div>
   </div>
 
@@ -864,14 +1045,17 @@
       { id: "upma", name: "Sheera / Upma", price: 25, desc: "Quick morning nashta", emoji: "🥣" }
     ];
 
-    // Load saved state or initialize with your QR UPI pre-saved
-    let state = JSON.parse(localStorage.getItem("ngc_kfc_state_v3")) || {
+    // Load saved state (migrates smoothly from v3 if present)
+    let oldState = JSON.parse(localStorage.getItem("ngc_kfc_state_v4")) || JSON.parse(localStorage.getItem("ngc_kfc_state_v3"));
+
+    let state = oldState || {
       turnIndex: 0,
       present: ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"],
       cart: {},
       customItems: [],
       menu: DEFAULT_MENU,
       balances: { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 },
+      totalPaidStats: { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 },
       upis: {
         Nadim: DEFAULT_USER_UPI,
         Maaz: "",
@@ -879,13 +1063,51 @@
         Faiz: "",
         Farhan: ""
       },
-      history: []
+      history: [],
+      soundOn: true
     };
 
     if (!state.upis) state.upis = { Nadim: DEFAULT_USER_UPI };
+    if (!state.totalPaidStats) state.totalPaidStats = { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 };
+    if (typeof state.soundOn !== "boolean") state.soundOn = true;
 
     function saveState() {
-      localStorage.setItem("ngc_kfc_state_v3", JSON.stringify(state));
+      localStorage.setItem("ngc_kfc_state_v4", JSON.stringify(state));
+    }
+
+    // Built-in Web Audio API Sound FX (Zero external files needed)
+    let audioCtx = null;
+    function playTone(freq, type = "sine", duration = 0.08, delay = 0) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playChaChing() {
+      playTone(987, "triangle", 0.12, 0);
+      playTone(1318, "triangle", 0.25, 0.1);
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveState();
+      updateSoundBtn();
+      if (state.soundOn) playTone(660, "sine", 0.1);
+    }
+
+    function updateSoundBtn() {
+      document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊 SFX" : "🔇 MUTE";
     }
 
     function getAllMenuItems() {
@@ -913,9 +1135,37 @@
       }
     }
 
+    // Smart Debt Simplifier ("Who Pays Whom")
+    function computeSmartSettlements() {
+      let debtors = [];
+      let creditors = [];
+      FRIENDS.forEach(f => {
+        const b = Math.round(state.balances[f] || 0);
+        if (b < -1) debtors.push({ name: f, amt: Math.abs(b) });
+        else if (b > 1) creditors.push({ name: f, amt: b });
+      });
+
+      debtors.sort((a, b) => b.amt - a.amt);
+      creditors.sort((a, b) => b.amt - a.amt);
+
+      let txns = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        let pay = Math.min(debtors[i].amt, creditors[j].amt);
+        txns.push(`👉 <strong>${debtors[i].name}</strong> ko seedha <strong>${creditors[j].name}</strong> ko <strong>₹${pay}</strong> dene hain`);
+        debtors[i].amt -= pay;
+        creditors[j].amt -= pay;
+        if (debtors[i].amt === 0) i++;
+        if (creditors[j].amt === 0) j++;
+      }
+      return txns;
+    }
+
     function renderAll() {
+      updateSoundBtn();
       const currentPerson = FRIENDS[state.turnIndex % FRIENDS.length];
       document.getElementById("currentTurnName").textContent = currentPerson.toUpperCase();
+      document.getElementById("streakBadge").textContent = `🔥 ${(state.history || []).length}d Streak`;
 
       // Squad Chips
       const chipsContainer = document.getElementById("squadChips");
@@ -930,6 +1180,21 @@
       });
       document.getElementById("presentCountText").textContent = `${state.present.length} Present`;
       document.getElementById("comboDesc").textContent = `Aaj ${state.present.length} dost present hain — ${state.present.length} Medu Vada + ${state.present.length} Chai add karein.`;
+
+      // Leaderboard Stats (King vs Top Debtor)
+      let kingName = "Abhi Koi Nahi", kingVal = 0;
+      let topDebtor = "Sab Clear Hain", maxDebt = 0;
+      FRIENDS.forEach(f => {
+        const paid = state.totalPaidStats[f] || 0;
+        if (paid > kingVal) { kingVal = paid; kingName = `${f} (₹${paid})`; }
+        const bal = Math.round(state.balances[f] || 0);
+        if (bal < 0 && Math.abs(bal) > maxDebt) {
+          maxDebt = Math.abs(bal);
+          topDebtor = `${f} (-₹${maxDebt})`;
+        }
+      });
+      document.getElementById("kingStatName").textContent = kingName;
+      document.getElementById("debtStatName").textContent = topDebtor;
 
       // Menu Grid
       const grid = document.getElementById("menuGrid");
@@ -975,12 +1240,17 @@
         const bal = Math.round(state.balances[name] || 0);
         const row = document.createElement("div");
         row.className = "ledger-row";
+
+        let badgeHtml = "";
+        if (kingVal > 0 && kingName.startsWith(name)) badgeHtml += `<span class="badge-tag badge-king">👑 King</span>`;
+        if (maxDebt > 0 && topDebtor.startsWith(name)) badgeHtml += `<span class="badge-tag badge-debt">⚠️ Baaki</span>`;
+
         let statusHtml = `<span style="color:#666; font-weight:700;">Settled (₹0)</span>`;
         if (bal > 0) statusHtml = `<span class="bal-pos">+₹${bal} (Lene hain)</span>`;
         if (bal < 0) statusHtml = `<span class="bal-neg">-₹${Math.abs(bal)} (Dene hain)</span>`;
 
         row.innerHTML = `
-          <div><strong>${name}</strong></div>
+          <div><strong>${name}</strong>${badgeHtml}</div>
           <div style="display:flex; align-items:center; gap:8px;">
             ${statusHtml}
             ${bal !== 0 ? `<button class="settle-mini-btn" onclick="settlePerson('${name}')">Settle ₹</button>` : ""}
@@ -988,6 +1258,15 @@
         `;
         ledgerList.appendChild(row);
       });
+
+      // Smart Settlement Instructions
+      const smartBox = document.getElementById("smartSettleBox");
+      const txns = computeSmartSettlements();
+      if (txns.length === 0) {
+        smartBox.innerHTML = `✅ <strong>Smart Settlement:</strong> Sabka hisaab barabar hai, kisi ko kisi ko kuch nahi dena!`;
+      } else {
+        smartBox.innerHTML = `<div style="font-weight:800; color:var(--kfc-red); margin-bottom:4px;">⚡ SMART DIRECT SETTLEMENT (NO CONFUSION):</div>` + txns.join("<br>");
+      }
 
       // Recent History Logs
       const historyList = document.getElementById("historyList");
@@ -1009,6 +1288,7 @@
     }
 
     function togglePresence(name) {
+      playTone(520, "sine", 0.06);
       if (state.present.includes(name)) {
         if (state.present.length === 1) return alert("Kam se kam 1 dost toh break mein hona chahiye!");
         state.present = state.present.filter(n => n !== name);
@@ -1019,6 +1299,7 @@
     }
 
     function updateQty(id, delta) {
+      playTone(delta > 0 ? 640 : 420, "sine", 0.07);
       const next = (state.cart[id] || 0) + delta;
       if (next <= 0) delete state.cart[id];
       else state.cart[id] = next;
@@ -1026,6 +1307,7 @@
     }
 
     function addSquadCombo() {
+      playChaChing();
       const count = state.present.length;
       state.cart["medu"] = (state.cart["medu"] || 0) + count;
       state.cart["chai"] = (state.cart["chai"] || 0) + count;
@@ -1034,16 +1316,42 @@
     }
 
     function nextTurn() {
+      playTone(580, "triangle", 0.08);
       state.turnIndex = (state.turnIndex + 1) % FRIENDS.length;
       renderAll();
     }
 
-    function pickRandomSponsor() {
+    // CRAZY FEATURE: Animated Slot Machine Roulette
+    let isSpinning = false;
+    function spinRouletteSlot() {
+      if (isSpinning) return;
+      isSpinning = true;
       const pool = state.present.length ? state.present : FRIENDS;
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      state.turnIndex = FRIENDS.indexOf(chosen);
-      document.getElementById("spinResult").innerHTML = `🎉 Bucket ne chuna hai: <strong>${chosen.toUpperCase()}</strong> aaj party dega!`;
-      renderAll();
+      const box = document.getElementById("rouletteBox");
+      const btn = document.getElementById("spinBtn");
+      btn.disabled = true;
+      btn.textContent = "SPINNING...";
+
+      let ticks = 0;
+      const maxTicks = 22;
+      const interval = setInterval(() => {
+        const tempName = pool[ticks % pool.length];
+        box.textContent = `🎲 ${tempName.toUpperCase()} 🎲`;
+        playTone(300 + ticks * 22, "square", 0.04);
+        ticks++;
+        if (ticks >= maxTicks) {
+          clearInterval(interval);
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          state.turnIndex = FRIENDS.indexOf(chosen);
+          box.textContent = `🎯 ${chosen.toUpperCase()} 🎯`;
+          document.getElementById("spinResult").innerHTML = `🔥 Roulette ne pakad liya: <strong>${chosen.toUpperCase()}</strong> aaj khilayega!`;
+          playChaChing();
+          isSpinning = false;
+          btn.disabled = false;
+          btn.textContent = "🎰 SPIN AGAIN";
+          renderAll();
+        }
+      }, 75);
     }
 
     function getCartTotals() {
@@ -1089,14 +1397,13 @@
       const qrBox = document.getElementById("liveQrBox");
       const mode = document.getElementById("splitMode").value;
       const payer = document.getElementById("payerSelect").value;
-      const { totalItems, totalAmount, perHead } = getCartTotals();
+      const { totalItems, perHead } = getCartTotals();
 
       if (totalItems === 0 || mode === "treat") {
         qrBox.style.display = "none";
         return;
       }
 
-      // Use payer's UPI if set, otherwise fallback to your default Navi UPI
       let activeUpi = (state.upis[payer] && state.upis[payer].includes("@"))
         ? state.upis[payer]
         : DEFAULT_USER_UPI;
@@ -1232,12 +1539,17 @@
       const allItems = getAllMenuItems();
 
       const prevBalances = { ...state.balances };
+      const prevPaidStats = { ...state.totalPaidStats };
       const prevTurn = state.turnIndex;
 
+      let itemLines = [];
       let itemNames = [];
       for (const [id, qty] of Object.entries(state.cart)) {
         const it = allItems.find(m => m.id === id);
-        if (it) itemNames.push(`${it.name} x${qty}`);
+        if (it) {
+          itemNames.push(`${it.name} x${qty}`);
+          itemLines.push({ name: it.name, qty, sub: it.price * qty });
+        }
       }
 
       if (mode === "contro") {
@@ -1262,23 +1574,92 @@
         state.turnIndex = (FRIENDS.indexOf(payer) + 1) % FRIENDS.length;
       }
 
+      state.totalPaidStats[payer] = (state.totalPaidStats[payer] || 0) + totalAmount;
+
       const nowStr = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + " " +
                      new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 
+      const orderId = "NGC-" + Math.floor(1000 + Math.random() * 9000);
+      const upi = (state.upis[payer] && state.upis[payer].includes("@")) ? state.upis[payer] : DEFAULT_USER_UPI;
+
       state.history.unshift({
+        id: orderId,
         date: nowStr,
         payer,
         total: totalAmount,
         mode,
         summary: `${itemNames.join(", ")} (${mode.toUpperCase()})`,
         prevBalances,
+        prevPaidStats,
         prevTurn
       });
 
       state.cart = {};
+      playChaChing();
       renderAll();
       closeModal("bucketModal");
-      alert("Order & Hisaab save ho gaya!");
+
+      // Open Digital KFC Thermal Receipt
+      showThermalReceipt({
+        orderId,
+        date: nowStr,
+        payer,
+        upi,
+        mode,
+        perHead,
+        totalAmount,
+        present: [...state.present],
+        itemLines
+      });
+    }
+
+    function showThermalReceipt(data) {
+      const body = document.getElementById("thermalReceiptBody");
+      const itemsHtml = data.itemLines.map(i =>
+        `<div style="display:flex; justify-content:space-between; margin:4px 0;">
+          <span>${i.qty}x ${i.name}</span>
+          <span>₹${i.sub}</span>
+        </div>`
+      ).join("");
+
+      body.innerHTML = `
+        <div class="thermal-receipt">
+          <div style="text-align:center; border-bottom:1px dashed #333; padding-bottom:8px; margin-bottom:8px;">
+            <strong style="font-size:16px;">NGC CANTEEN BUCKET</strong><br>
+            <span>NARAYAN GURU COLLEGE • 10 AM</span><br>
+            <span>ORDER #${data.orderId} | ${data.date}</span>
+          </div>
+          ${itemsHtml}
+          <div style="border-top:1px dashed #333; border-bottom:1px dashed #333; padding:8px 0; margin:8px 0;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:14px;">
+              <span>GRAND TOTAL</span>
+              <span>₹${data.totalAmount}</span>
+            </div>
+            <div style="margin-top:4px;">COUNTER PAID BY: <strong>${data.payer.toUpperCase()}</strong></div>
+            <div>MODE: ${data.mode.toUpperCase()} ${data.mode === "contro" ? `(₹${data.perHead}/HEAD)` : ""}</div>
+            ${data.mode !== "treat" ? `<div>PAY UPI: ${data.upi}</div>` : ""}
+          </div>
+          <div style="text-align:center;">
+            <div class="receipt-stamp">✅ RECORDED IN KHATA</div>
+            <div style="font-size:10px; color:#555;">NO JHOL-JHAPAAT GUARANTEED</div>
+            <div class="barcode-bars"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("receiptWaBtn").onclick = () => {
+        const msg = [
+          `*🧾 NGC RECEIPT #${data.orderId}*`,
+          `📅 ${data.date}`,
+          ...data.itemLines.map(i => `• ${i.qty}x ${i.name} = ₹${i.sub}`),
+          `\n*Total:* ₹${data.totalAmount}`,
+          `*Paid By:* ${data.payer}`,
+          data.mode === "contro" ? `*Contro:* ₹${data.perHead}/head -> UPI: ${data.upi}` : `*Full Treat by ${data.payer}!*`
+        ].join("\n");
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      };
+
+      document.getElementById("receiptModal").classList.add("open");
     }
 
     function undoLastOrder() {
@@ -1286,6 +1667,7 @@
       if (!confirm("Aakhri bill cancel karke hisaab wapas pehle jaisa karna hai?")) return;
       const last = state.history.shift();
       if (last.prevBalances) state.balances = last.prevBalances;
+      if (last.prevPaidStats) state.totalPaidStats = last.prevPaidStats;
       if (typeof last.prevTurn === "number") state.turnIndex = last.prevTurn;
       renderAll();
     }
@@ -1294,6 +1676,7 @@
       const bal = Math.round(state.balances[name] || 0);
       if (bal === 0) return;
       if (confirm(`${name} ka ₹${Math.abs(bal)} hisaab clear (₹0) karna hai?`)) {
+        playChaChing();
         state.balances[name] = 0;
         renderAll();
       }
@@ -1314,6 +1697,7 @@
       document.getElementById("customName").value = "";
       document.getElementById("customPrice").value = "";
       closeModal("customItemModal");
+      playTone(640, "sine", 0.08);
       renderAll();
     }
 
@@ -1378,12 +1762,18 @@
         const tag = bal > 0 ? `+₹${bal} (Lene hain)` : bal < 0 ? `-₹${Math.abs(bal)} (Dene hain)` : "₹0 (Clear)";
         lines.push(`• ${f}: ${tag}`);
       });
+      const txns = computeSmartSettlements();
+      if (txns.length > 0) {
+        lines.push("\n*Direct Settlement:*");
+        txns.forEach(t => lines.push(t.replace(/<[^>]*>/g, "")));
+      }
       lines.push(`\n*Next Khilane Ki Baari:* ${FRIENDS[state.turnIndex % FRIENDS.length]}`);
       window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
 
     function resetAllData() {
       if (confirm("Saara purana khata, logs aur hisaab zero karna hai?")) {
+        localStorage.removeItem("ngc_kfc_state_v4");
         localStorage.removeItem("ngc_kfc_state_v3");
         location.reload();
       }
