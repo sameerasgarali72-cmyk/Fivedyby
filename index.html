@@ -488,6 +488,48 @@
       margin-bottom: 4px;
     }
 
+    /* Live Dynamic QR Box inside Bucket */
+    .qr-card {
+      background: var(--white);
+      border: 2px solid var(--kfc-black);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .qr-card img {
+      width: 190px;
+      height: 190px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      margin: 8px auto;
+      display: block;
+    }
+
+    .qr-badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 4px;
+    }
+
+    .btn-upi-pay {
+      display: inline-block;
+      background: var(--kfc-black);
+      color: var(--white);
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
     /* Bottom Floating Checkout Bar */
     .bottom-bar {
       position: fixed;
@@ -525,7 +567,7 @@
       max-width: 540px;
       border-radius: 18px 18px 0 0;
       padding: 20px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
 
@@ -635,6 +677,7 @@
     <div class="turn-actions">
       <button class="btn-kfc-red" onclick="openBucketModal()">View Order Bucket</button>
       <button class="btn-outline-light" onclick="nextTurn()">Next Dost Turn ↻</button>
+      <button class="btn-outline-light" onclick="openUpiVaultModal()">Squad QR / UPI</button>
     </div>
   </section>
 
@@ -687,7 +730,6 @@
         </div>
       </div>
 
-      <!-- NEW DEAL CARD: Custom Extra Item -->
       <div class="ticket-card">
         <div class="ticket-top" style="background: var(--kfc-black);">
           <h3>+ EXTRA ITEM</h3>
@@ -715,7 +757,7 @@
       </div>
     </div>
 
-    <!-- Step 5: NEW Recent Break Order Logs -->
+    <!-- Step 5: Recent Break Order Logs -->
     <div class="section-header">
       <h2>RECENT BREAK LOGS</h2>
       <div class="section-line"></div>
@@ -731,7 +773,7 @@
       <div style="font-size:11px; color:#bbb;">TOTAL BILL (<span id="bottomItemCount">0</span> ITEMS)</div>
       <div style="font-size:18px; font-weight:800;">₹<span id="bottomTotal">0</span> <span style="font-size:12px; font-weight:400; color:#FFD200;">(₹<span id="bottomPerHead">0</span>/head)</span></div>
     </div>
-    <button class="btn-kfc-red" style="padding:10px 20px;" onclick="openBucketModal()">Checkout & Split →</button>
+    <button class="btn-kfc-red" style="padding:10px 20px;" onclick="openBucketModal()">Checkout & QR →</button>
   </div>
 
   <!-- Checkout & Split Modal -->
@@ -756,13 +798,29 @@
       <label style="font-size:12px; font-weight:700;">COUNTER PAR PAISE KAUN DE RAHA HAI?</label>
       <select id="payerSelect" onchange="renderCartSummary()"></select>
 
-      <label style="font-size:12px; font-weight:700;">PAYER UPI ID / NUMBER (OPTIONAL - WHATSAPP KE LIYE):</label>
-      <input type="text" id="payerUpiInput" placeholder="e.g. nadim@okicici ya 9876543210" oninput="saveUpiForPayer()" />
+      <label style="font-size:12px; font-weight:700;">PAYER UPI ID (QR GENERATE HOGA):</label>
+      <input type="text" id="payerUpiInput" placeholder="e.g. 9323892267@naviaxis" oninput="saveUpiForPayer()" />
+
+      <!-- LIVE DYNAMIC QR CODE BOX -->
+      <div id="liveQrBox" class="qr-card" style="display:none;"></div>
 
       <div class="bill-summary" id="billSummaryBox"></div>
 
       <button class="btn-kfc-red" style="width:100%;" onclick="confirmAndRecordOrder()">Confirm Order & Save Hisaab</button>
       <button class="btn-whatsapp" onclick="sendOrderWhatsApp()">📲 Send Bill + UPI to WhatsApp Group</button>
+    </div>
+  </div>
+
+  <!-- Squad UPI Vault Modal -->
+  <div class="modal-backdrop" id="upiVaultModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 style="font-size:20px;">SQUAD UPI & QR VAULT</h2>
+        <button class="close-btn" onclick="closeModal('upiVaultModal')">✕</button>
+      </div>
+      <p style="font-size:12px; color:#555; margin-bottom:12px;">Sabhi doston ki UPI ID ek baar save kar do — checkout par unka live QR apne aap ban jayega.</p>
+      <div id="upiVaultList"></div>
+      <button class="btn-kfc-red" style="width:100%;" onclick="saveAllVaultUpis()">Save Squad UPIs</button>
     </div>
   </div>
 
@@ -795,6 +853,7 @@
 
   <script>
     const FRIENDS = ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"];
+    const DEFAULT_USER_UPI = "9323892267@naviaxis";
 
     const DEFAULT_MENU = [
       { id: "medu", name: "Medu Vada (2 Pc)", price: 30, desc: "Crispy hot vada + sambar", emoji: "🍩" },
@@ -805,20 +864,28 @@
       { id: "upma", name: "Sheera / Upma", price: 25, desc: "Quick morning nashta", emoji: "🥣" }
     ];
 
-    // Load saved state or initialize
-    let state = JSON.parse(localStorage.getItem("ngc_kfc_state_v2")) || {
+    // Load saved state or initialize with your QR UPI pre-saved
+    let state = JSON.parse(localStorage.getItem("ngc_kfc_state_v3")) || {
       turnIndex: 0,
       present: ["Nadim", "Maaz", "Mahesh", "Faiz", "Farhan"],
       cart: {},
       customItems: [],
       menu: DEFAULT_MENU,
       balances: { Nadim: 0, Maaz: 0, Mahesh: 0, Faiz: 0, Farhan: 0 },
-      upis: {},
+      upis: {
+        Nadim: DEFAULT_USER_UPI,
+        Maaz: "",
+        Mahesh: "",
+        Faiz: "",
+        Farhan: ""
+      },
       history: []
     };
 
+    if (!state.upis) state.upis = { Nadim: DEFAULT_USER_UPI };
+
     function saveState() {
-      localStorage.setItem("ngc_kfc_state_v2", JSON.stringify(state));
+      localStorage.setItem("ngc_kfc_state_v3", JSON.stringify(state));
     }
 
     function getAllMenuItems() {
@@ -1015,6 +1082,42 @@
       const upi = document.getElementById("payerUpiInput").value.trim();
       state.upis[payer] = upi;
       saveState();
+      renderLiveQr();
+    }
+
+    function renderLiveQr() {
+      const qrBox = document.getElementById("liveQrBox");
+      const mode = document.getElementById("splitMode").value;
+      const payer = document.getElementById("payerSelect").value;
+      const { totalItems, totalAmount, perHead } = getCartTotals();
+
+      if (totalItems === 0 || mode === "treat") {
+        qrBox.style.display = "none";
+        return;
+      }
+
+      // Use payer's UPI if set, otherwise fallback to your default Navi UPI
+      let activeUpi = (state.upis[payer] && state.upis[payer].includes("@"))
+        ? state.upis[payer]
+        : DEFAULT_USER_UPI;
+
+      const labelOwner = (state.upis[payer] && state.upis[payer].includes("@"))
+        ? payer
+        : `${payer} (via Default Squad QR)`;
+
+      const qrAmount = mode === "contro" ? perHead : "";
+      const upiDeepLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent("NGC Break Club")}${qrAmount ? `&am=${qrAmount}` : ""}&cu=INR&tn=${encodeURIComponent("NGC 10AM Break Contro")}`;
+      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiDeepLink)}`;
+
+      qrBox.style.display = "block";
+      qrBox.innerHTML = `
+        <div class="qr-badge">SCAN & PAY CONTRO • NAVI / GPAY / PHONEPE</div>
+        <div style="font-size:13px; font-weight:800; margin-top:2px;">Pay to: ${labelOwner}</div>
+        <img src="${qrImgUrl}" alt="UPI QR Code" />
+        <div style="font-size:12px; color:#444; font-weight:700;">UPI: ${activeUpi}</div>
+        ${qrAmount ? `<div style="font-size:14px; font-weight:800; color:var(--kfc-red); margin-top:2px;">Per Head Amount: ₹${qrAmount}</div>` : ""}
+        <a href="${upiDeepLink}" class="btn-upi-pay">⚡ Open UPI App Directly</a>
+      `;
     }
 
     function renderCartSummary() {
@@ -1023,12 +1126,13 @@
       const allItems = getAllMenuItems();
 
       const payer = document.getElementById("payerSelect").value;
-      document.getElementById("payerUpiInput").value = state.upis[payer] || "";
+      document.getElementById("payerUpiInput").value = state.upis[payer] || (payer === "Nadim" ? DEFAULT_USER_UPI : "");
 
       if (totalItems === 0) {
         listEl.innerHTML = `<p style="color:#777; font-size:13px;">Bucket khaali hai! Pehle Medu Vada ya Chai add karein.</p>`;
         document.getElementById("billSummaryBox").innerHTML = "Total Bill: ₹0";
         document.getElementById("customSplitContainer").style.display = "none";
+        document.getElementById("liveQrBox").style.display = "none";
         return;
       }
 
@@ -1071,7 +1175,7 @@
             <strong>Total Bill:</strong> ₹${totalAmount}<br>
             <strong>Present (${state.present.length}):</strong> ${state.present.join(", ")}<br>
             <strong>Per Person Contro:</strong> ₹${perHead}<br>
-            <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, baaki sab ${payer} ko ₹${perHead} denge.
+            <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, baaki sab upar QR scan karke ₹${perHead} bhejein.
           `;
         } else {
           summaryBox.innerHTML = `
@@ -1080,6 +1184,8 @@
           `;
         }
       }
+
+      renderLiveQr();
     }
 
     function updateCustomSplitLive() {
@@ -1093,8 +1199,28 @@
 
       document.getElementById("billSummaryBox").innerHTML = `
         <strong>Total Bill:</strong> ₹${totalAmount} | <strong>Entered:</strong> ₹${enteredSum} (${statusText})<br>
-        <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, aur sab apna-apna hissa ${payer} ko denge.
+        <strong>Counter Payment:</strong> ${payer} abhi ₹${totalAmount} dega, aur sab upar QR scan karke apna hissa bhejein.
       `;
+    }
+
+    function openUpiVaultModal() {
+      const list = document.getElementById("upiVaultList");
+      list.innerHTML = FRIENDS.map(f => `
+        <div style="margin-bottom:8px;">
+          <label style="font-size:12px; font-weight:800;">${f} UPI ID:</label>
+          <input type="text" class="vault-upi-input" data-friend="${f}" value="${state.upis[f] || ""}" placeholder="${f.toLowerCase()}@okicici" style="margin-top:4px; margin-bottom:6px;" />
+        </div>
+      `).join("");
+      document.getElementById("upiVaultModal").classList.add("open");
+    }
+
+    function saveAllVaultUpis() {
+      document.querySelectorAll(".vault-upi-input").forEach(inp => {
+        state.upis[inp.dataset.friend] = inp.value.trim();
+      });
+      saveState();
+      closeModal("upiVaultModal");
+      alert("Squad UPI IDs save ho gayi!");
     }
 
     function confirmAndRecordOrder() {
@@ -1105,7 +1231,6 @@
       const payer = document.getElementById("payerSelect").value;
       const allItems = getAllMenuItems();
 
-      // Snapshot balances for Undo
       const prevBalances = { ...state.balances };
       const prevTurn = state.turnIndex;
 
@@ -1219,7 +1344,7 @@
 
       const mode = document.getElementById("splitMode").value;
       const payer = document.getElementById("payerSelect").value;
-      const upi = state.upis[payer];
+      const upi = (state.upis[payer] && state.upis[payer].includes("@")) ? state.upis[payer] : DEFAULT_USER_UPI;
       const allItems = getAllMenuItems();
 
       let lines = ["*NGC 10:00 AM BREAK BILL* 🍗☕"];
@@ -1232,17 +1357,15 @@
         lines.push(`*Present:* ${state.present.join(", ")}`);
         lines.push(`*Contro:* ₹${perHead} per head`);
         lines.push(`*Pay to:* ${payer}`);
+        lines.push(`*UPI ID:* ${upi}`);
       } else if (mode === "custom") {
         lines.push(`*Custom Split (Pay to ${payer}):*`);
         document.querySelectorAll(".custom-share-input").forEach(inp => {
           lines.push(`  - ${inp.dataset.person}: ₹${inp.value}`);
         });
+        lines.push(`*UPI ID:* ${upi}`);
       } else {
         lines.push(`*Today's Sponsor:* ${payer} (Full Treat)`);
-      }
-
-      if (upi && mode !== "treat") {
-        lines.push(`*${payer} UPI:* ${upi}`);
       }
 
       window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
@@ -1261,7 +1384,7 @@
 
     function resetAllData() {
       if (confirm("Saara purana khata, logs aur hisaab zero karna hai?")) {
-        localStorage.removeItem("ngc_kfc_state_v2");
+        localStorage.removeItem("ngc_kfc_state_v3");
         location.reload();
       }
     }
